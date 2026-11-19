@@ -1,0 +1,290 @@
+"use client";
+
+import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  EyeOff,
+  Percent,
+  RefreshCw,
+  ShieldAlert,
+  Wallet,
+} from "lucide-react";
+import { InsurerLeakageChart } from "@/components/InsurerLeakageChart";
+import { InsurerGlosaRankingPanel } from "@/components/InsurerGlosaRankingPanel";
+import { useAuthPaywall } from "@/components/AuthPaywallContext";
+import { DashboardData, fetchDashboard, triggerDemoSeed } from "@/lib/api";
+import { formatBpsToPercent, formatCentsToBRL } from "@/lib/money";
+
+export default function DashboardPage() {
+  const { authRevision } = useAuthPaywall();
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [seeding, setSeeding] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetchDashboard();
+      setData(res);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Não foi possível carregar os indicadores do backend."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load, authRevision]);
+
+  async function handleDemoSeed() {
+    setSeeding(true);
+    setError(null);
+    try {
+      await triggerDemoSeed();
+      await load();
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Erro ao carregar dados de demonstração."
+      );
+    } finally {
+      setSeeding(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            Auditoria de Faturamento &amp; Recuperação de Glosas
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Conciliação determinística em centavos entre lotes TISS enviados, demonstrativos de retorno e tabela TUSS contratada.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => void load()}
+            disabled={loading}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+            Atualizar
+          </button>
+          <Link
+            href="/glosas"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-indigo-700"
+          >
+            Ir para Mesa de Recursos
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
+
+      {error && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <span>{error}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => void load()}
+            className="rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+          >
+            Tentar novamente
+          </button>
+        </div>
+      )}
+
+      {loading && !data ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4].map((idx) => (
+            <div
+              key={idx}
+              className="h-32 animate-pulse rounded-xl border border-slate-200 bg-white p-5"
+            />
+          ))}
+        </div>
+      ) : data ? (
+        <>
+          {data.total_billed_cents === 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-indigo-200 bg-indigo-50/70 p-5">
+              <div>
+                <h2 className="text-sm font-semibold text-indigo-950">
+                  Base pronta para auditoria TISS
+                </h2>
+                <p className="mt-0.5 text-xs text-indigo-800">
+                  Importe XMLs reais em Conciliação TISS ou carregue o conjunto oficial de demonstração com 2 operadoras e 37 guias.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => void handleDemoSeed()}
+                disabled={seeding}
+                className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              >
+                {seeding ? "Processando..." : "Carregar Base de Demonstração"}
+              </button>
+            </div>
+          )}
+
+          {/* 4 KPI Cards */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Total Recuperável em Aberto
+                </span>
+                <div className="rounded-lg bg-emerald-50 p-2 text-emerald-700">
+                  <Wallet className="h-4 w-4" />
+                </div>
+              </div>
+              <p className="mt-3 font-mono text-2xl font-bold tabular-nums text-slate-900">
+                {formatCentsToBRL(data.total_open_glosa_cents)}
+              </p>
+              <p className="mt-1.5 text-xs tabular-nums text-slate-500">
+                {data.open_glosa_count} itens prontos para recurso • Já recuperado:{" "}
+                <span className="font-semibold text-emerald-700">
+                  {formatCentsToBRL(data.total_recovered_cents)}
+                </span>
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-rose-200 bg-rose-50/40 p-5 shadow-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wide text-rose-700">
+                  Urgente: Prescreve em &le; 7 Dias
+                </span>
+                <div className="rounded-lg bg-rose-100 p-2 text-rose-700">
+                  <ShieldAlert className="h-4 w-4" />
+                </div>
+              </div>
+              <p className="mt-3 font-mono text-2xl font-bold tabular-nums text-rose-700">
+                {formatCentsToBRL(data.urgent_7d_cents)}
+              </p>
+              <p className="mt-1.5 text-xs tabular-nums text-rose-700/80">
+                {data.urgent_7d_count} glosas em janela crítica de prescrição
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Guias Omissas (Silenciosa)
+                </span>
+                <div className="rounded-lg bg-amber-50 p-2 text-amber-700">
+                  <EyeOff className="h-4 w-4" />
+                </div>
+              </div>
+              <p className="mt-3 font-mono text-2xl font-bold tabular-nums text-slate-900">
+                {data.omitted_guides_count}{" "}
+                <span className="text-sm font-semibold text-slate-500">guias</span>
+              </p>
+              <p className="mt-1.5 text-xs tabular-nums text-slate-500">
+                Impacto oculto:{" "}
+                <strong className="font-semibold text-slate-800">
+                  {formatCentsToBRL(data.omitted_guides_cents)}
+                </strong>
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Índice Geral de Glosa
+                </span>
+                <div className="rounded-lg bg-indigo-50 p-2 text-indigo-700">
+                  <Percent className="h-4 w-4" />
+                </div>
+              </div>
+              <p className="mt-3 font-mono text-2xl font-bold tabular-nums text-slate-900">
+                {formatBpsToPercent(data.global_glosa_rate_bps)}
+              </p>
+              <p className="mt-1.5 text-xs tabular-nums text-slate-500">
+                Sobre{" "}
+                <strong className="font-semibold text-slate-800">
+                  {formatCentsToBRL(data.total_billed_cents)}
+                </strong>{" "}
+                faturados
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <InsurerLeakageChart items={data.insurer_breakdown} />
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-5">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div>
+                  <h2 className="text-base font-semibold text-slate-900">
+                    Top 5 Motivos Tabela 38 ANS
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    Códigos que mais drenam o caixa da clínica
+                  </p>
+                </div>
+                <Link
+                  href="/glosas"
+                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                >
+                  Ver fila &rarr;
+                </Link>
+              </div>
+
+              {data.top_reasons.length === 0 ? (
+                <div className="mt-6 flex items-center gap-2 text-sm text-slate-500">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  Nenhuma glosa em aberto no momento.
+                </div>
+              ) : (
+                <div className="mt-4 divide-y divide-slate-100">
+                  {data.top_reasons.map((reason) => (
+                    <div
+                      key={`${reason.glosa_category}-${reason.ans_glosa_code}`}
+                      className="flex items-start justify-between gap-3 py-3"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-white">
+                            {reason.ans_glosa_code}
+                          </span>
+                          <span className="text-[11px] font-medium text-slate-500">
+                            {reason.items_count}{" "}
+                            {reason.items_count === 1 ? "ocorrência" : "ocorrências"}
+                          </span>
+                        </div>
+                        <p className="mt-1 truncate text-xs font-medium text-slate-800">
+                          {reason.ans_glosa_description}
+                        </p>
+                      </div>
+                      <span className="shrink-0 font-mono text-sm font-bold tabular-nums text-rose-700">
+                        {formatCentsToBRL(reason.total_glosa_cents)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <InsurerGlosaRankingPanel items={data.insurer_ranking || []} />
+        </>
+      ) : null}
+    </div>
+  );
+}
