@@ -7,7 +7,7 @@ import { Navbar } from "@/components/Navbar";
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
-  if (pathname?.startsWith("/login")) {
+  if (pathname?.startsWith("/login") || pathname?.startsWith("/register")) {
     return <div className="min-h-screen">{children}</div>;
   }
 

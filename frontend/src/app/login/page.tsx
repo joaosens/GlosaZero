@@ -1,47 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
+  ArrowRight,
   KeyRound,
   Loader2,
   Lock,
   ShieldAlert,
-  Sparkles,
   UserPlus,
 } from "lucide-react";
 import { AuthLayout } from "@/components/AuthLayout";
 import { useAuthPaywall } from "@/components/AuthPaywallContext";
-import { loginAccount, registerAccount } from "@/lib/api";
+import { loginAccount } from "@/lib/api";
+import { formatCentsToBRL } from "@/lib/money";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { refreshAuth, handleDemoQuickLogin } = useAuthPaywall();
-  const [tab, setTab] = useState<"login" | "register">("login");
+  const { refreshAuth } = useAuthPaywall();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [fullName, setFullName] = useState("");
-  const [companyName, setCompanyName] = useState("");
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [savedCents, setSavedCents] = useState<number>(0);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const rawSaved = Number.parseInt(params.get("saved_cents") || "0", 10);
+    if (Number.isFinite(rawSaved) && rawSaved > 0) {
+      setSavedCents(rawSaved);
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
     setErrorMsg(null);
     try {
-      if (tab === "login") {
-        await loginAccount({ email, password });
-      } else {
-        await registerAccount({
-          email,
-          password,
-          full_name: fullName,
-          company_name: companyName,
-        });
-      }
+      await loginAccount({ email, password });
       await refreshAuth();
       router.push("/");
     } catch (err) {
@@ -53,83 +51,42 @@ export default function LoginPage() {
     }
   };
 
-  const handleDemo = async () => {
-    setBusy(true);
-    setErrorMsg(null);
-    try {
-      await handleDemoQuickLogin(true);
-      router.push("/");
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Falha ao entrar na conta demo."
-      );
-    } finally {
-      setBusy(false);
-    }
-  };
-
   return (
     <AuthLayout
       productName="GlosaZero"
       productCode="HLT-02"
-      moduleTag="AUTH GATE // TISS AUDIT"
+      moduleTag="AUTH GATE // ACESSAR PAINEL"
       eyebrow="AUDITORIA MÉDICA & RECURSOS ANS"
-      title="Acesso Multi-Tenant GlosaZero"
-      subtitle="Conciliação XML TISS v3.05/v4.01, detecção de guias omissas e geração oficial de loteRecursoGlosa com hash MD5."
+      title="Acessar Painel GlosaZero"
+      subtitle="Entre no ambiente cirúrgico de conciliação XML TISS v3.05/v4.01, fila de SLA por operadora e geração de loteRecursoGlosa com hash MD5."
       domain="glosazero.senslabs.com.br"
     >
       <div className="space-y-5">
-        <button
-          type="button"
-          onClick={() => void handleDemo()}
-          disabled={busy}
-          className="flex w-full items-center justify-center gap-2 rounded-md border border-silver/30 bg-ice px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-obsidian transition hover:bg-silver disabled:opacity-60"
-        >
-          {busy ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Sparkles className="h-4 w-4" />
-          )}
-          Acesso Rápido Demo (Conta FREE SaaS + Paywall)
-        </button>
-
-        <div className="relative flex items-center py-1">
-          <div className="flex-grow border-t border-steel/30" />
-          <span className="mx-3 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-steel">
-            ou credenciais da clínica
-          </span>
-          <div className="flex-grow border-t border-steel/30" />
-        </div>
+        {savedCents > 0 && (
+          <div className="rounded-md border border-emerald-500/40 bg-emerald-950/35 px-3.5 py-2.5 text-xs text-emerald-200">
+            <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+              SIMULAÇÃO CONCLUÍDA • PROTEÇÃO DE CAIXA
+            </span>
+            Acesse sua conta para blindar{" "}
+            <strong className="font-mono tabular-nums text-ice">
+              {formatCentsToBRL(savedCents)}
+            </strong>{" "}
+            antes do envio ao convênio.
+          </div>
+        )}
 
         <div className="grid grid-cols-2 gap-1.5 rounded-md border border-steel/35 bg-obsidian p-1 font-mono text-xs font-semibold">
-          <button
-            type="button"
-            onClick={() => {
-              setErrorMsg(null);
-              setTab("login");
-            }}
-            className={`rounded-sm py-2 transition ${
-              tab === "login"
-                ? "bg-elevated text-ice shadow-xs"
-                : "text-titanium hover:text-ice"
-            }`}
+          <span className="rounded-sm bg-elevated py-2 text-center text-ice shadow-xs">
+            Acessar Painel
+          </span>
+          <Link
+            href={
+              savedCents > 0 ? `/register?saved_cents=${savedCents}` : "/register"
+            }
+            className="rounded-sm py-2 text-center text-titanium transition hover:text-ice"
           >
-            Entrar
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setErrorMsg(null);
-              setTab("register");
-            }}
-            className={`rounded-sm py-2 transition ${
-              tab === "register"
-                ? "bg-elevated text-ice shadow-xs"
-                : "text-titanium hover:text-ice"
-            }`}
-          >
-            Criar Conta FREE
-          </button>
+            Criar Conta
+          </Link>
         </div>
 
         {errorMsg && (
@@ -140,40 +97,9 @@ export default function LoginPage() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
-          {tab === "register" && (
-            <>
-              <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-titanium">
-                  Nome da Clínica / Hospital
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={companyName}
-                  onChange={(e) => setCompanyName(e.target.value)}
-                  placeholder="Clínica Diagnóstica Alpha"
-                  className="w-full rounded-md border border-steel/45 bg-obsidian px-3 py-2 text-sm text-ice placeholder:text-steel focus:border-silver focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-titanium">
-                  Responsável pelo Faturamento
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Maria Oliveira"
-                  className="w-full rounded-md border border-steel/45 bg-obsidian px-3 py-2 text-sm text-ice placeholder:text-steel focus:border-silver focus:outline-none"
-                />
-              </div>
-            </>
-          )}
-
           <div>
             <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-titanium">
-              E-mail
+              E-mail Corporativo
             </label>
             <input
               type="email"
@@ -187,7 +113,7 @@ export default function LoginPage() {
 
           <div>
             <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-titanium">
-              Senha
+              Senha de Acesso
             </label>
             <input
               type="password"
@@ -203,16 +129,36 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={busy}
-            className="flex w-full items-center justify-center gap-2 rounded-md border border-titanium/50 bg-elevated px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-ice transition hover:border-ice hover:bg-zinc-700 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-md border border-silver/30 bg-ice px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-obsidian transition hover:bg-silver disabled:opacity-60"
           >
-            {tab === "login" ? (
-              <KeyRound className="h-4 w-4 text-titanium" />
+            {busy ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <UserPlus className="h-4 w-4 text-titanium" />
+              <KeyRound className="h-4 w-4" />
             )}
-            {tab === "login" ? "Entrar na Conta" : "Cadastrar Clínica FREE"}
+            Acessar Painel de Auditoria
           </button>
         </form>
+
+        <div className="rounded-md border border-steel/30 bg-obsidian/70 p-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-silver/85">
+              Ainda não blindou os lotes da sua clínica?
+            </span>
+            <Link
+              href={
+                savedCents > 0
+                  ? `/register?saved_cents=${savedCents}`
+                  : "/register"
+              }
+              className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase text-emerald-400 hover:text-emerald-300"
+            >
+              <UserPlus className="h-3.5 w-3.5" />
+              Criar Conta Gratuita
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+        </div>
 
         <div className="flex items-center justify-between border-t border-steel/25 pt-4 text-xs">
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-titanium">
@@ -224,7 +170,7 @@ export default function LoginPage() {
             className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-silver hover:text-ice"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Ir ao Painel
+            Voltar à Visão Geral
           </Link>
         </div>
       </div>

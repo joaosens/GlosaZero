@@ -16,7 +16,6 @@ import {
   Lock,
   QrCode,
   ShieldCheck,
-  Sparkles,
   X,
 } from "lucide-react";
 import {
@@ -26,7 +25,6 @@ import {
   PaywallError,
   createBillingCheckout,
   demoConfirmPayment,
-  demoQuickLogin,
   downloadProtectedFile,
   fetchAuthMe,
   loginAccount,
@@ -42,7 +40,6 @@ interface AuthPaywallContextValue {
   refreshAuth: () => Promise<void>;
   openAuthModal: () => void;
   openPaywallModal: (detail?: PaywallDetail) => void;
-  handleDemoQuickLogin: (resetToFree?: boolean) => Promise<void>;
   handleLogout: () => void;
   exportFileWithPaywall: (path: string, fallbackFilename: string) => Promise<void>;
 }
@@ -116,26 +113,6 @@ export function AuthPaywallProvider({
       setCheckoutData(null);
     }
   }, []);
-
-  const handleDemoQuickLogin = useCallback(
-    async (resetToFree: boolean = false) => {
-      setAuthBusy(true);
-      setAuthError(null);
-      try {
-        await demoQuickLogin(resetToFree);
-        await refreshAuth();
-        setAuthRevision((r) => r + 1);
-        setAuthModalOpen(false);
-      } catch (err) {
-        setAuthError(
-          err instanceof Error ? err.message : "Falha no acesso demo."
-        );
-      } finally {
-        setAuthBusy(false);
-      }
-    },
-    [refreshAuth]
-  );
 
   const handleLogout = useCallback(() => {
     setStoredToken(null);
@@ -224,7 +201,6 @@ export function AuthPaywallProvider({
         refreshAuth,
         openAuthModal,
         openPaywallModal,
-        handleDemoQuickLogin,
         handleLogout,
         exportFileWithPaywall,
       }}
@@ -261,28 +237,6 @@ export function AuthPaywallProvider({
             </div>
 
             <div className="space-y-4 p-5">
-              <button
-                type="button"
-                onClick={() => handleDemoQuickLogin(true)}
-                disabled={authBusy}
-                className="flex w-full items-center justify-center gap-2 rounded-md border border-silver/30 bg-ice px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-obsidian hover:bg-silver disabled:opacity-60"
-              >
-                {authBusy ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <Sparkles className="h-4 w-4" />
-                )}
-                Acesso Rápido Demo (Conta FREE SaaS + Paywall)
-              </button>
-
-              <div className="relative flex items-center py-1">
-                <div className="flex-grow border-t border-steel/30" />
-                <span className="mx-3 flex-shrink font-mono text-[10px] uppercase tracking-wider text-steel">
-                  ou credenciais da clínica
-                </span>
-                <div className="flex-grow border-t border-steel/30" />
-              </div>
-
               <div className="grid grid-cols-2 gap-1 rounded-md border border-steel/35 bg-obsidian p-1 font-mono text-xs font-semibold">
                 <button
                   type="button"

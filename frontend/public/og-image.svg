@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="blueprint-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#a1a1aa" stroke-opacity="0.09" stroke-width="1" />
+    </pattern>
+    <radialGradient id="top-glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#e4e4e7" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#121214" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hairline-metal" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#71717a" stop-opacity="0" />
+      <stop offset="50%" stop-color="#e4e4e7" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#71717a" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="sl-metal-light" x1="12" y1="8" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fafafa" />
+      <stop offset="35%" stop-color="#e4e4e7" />
+      <stop offset="65%" stop-color="#a1a1aa" />
+      <stop offset="100%" stop-color="#e4e4e7" />
+    </linearGradient>
+    <linearGradient id="sl-metal-shade" x1="88" y1="12" x2="14" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e4e4e7" />
+      <stop offset="50%" stop-color="#a1a1aa" />
+      <stop offset="100%" stop-color="#d4d4d8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base Obsidian Background -->
+  <rect width="1200" height="630" fill="#121214" />
+  <rect width="1200" height="630" fill="url(#blueprint-grid)" />
+  <rect width="1200" height="630" fill="url(#top-glow)" />
+
+  <!-- Outer Technical Frame & Hairline -->
+  <rect x="28" y="28" width="1144" height="574" rx="4" fill="none" stroke="#71717a" stroke-opacity="0.32" stroke-width="1" />
+  <rect x="28" y="28" width="1144" height="2" fill="url(#hairline-metal)" />
+
+  <!-- Corner Brackets -->
+  <path d="M 28 52 L 28 28 L 52 28" stroke="#a1a1aa" stroke-width="2.5" fill="none" />
+  <path d="M 1148 28 L 1172 28 L 1172 52" stroke="#a1a1aa" stroke-width="2.5" fill="none" />
+  <path d="M 28 578 L 28 602 L 52 602" stroke="#a1a1aa" stroke-width="2.5" fill="none" />
+  <path d="M 1148 602 L 1172 602 L 1172 578" stroke="#a1a1aa" stroke-width="2.5" fill="none" />
+
+  <!-- Header Brand Row -->
+  <g transform="translate(64 60)">
+    <rect x="0" y="0" width="52" height="52" rx="6" fill="#18181b" stroke="#71717a" stroke-opacity="0.5" />
+    <g transform="translate(6 6) scale(0.4)">
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M49 8L13 28.8V45.4L44.2 63.4V74.8L13 56.8V71.2L50 92.6L87 71.2V42.8L76.6 48.8V65.2L55.8 77.2V68.6L49 72.5V60.2L23.4 45.4V34.8L41.8 24.2V45.4L49 49.5V8ZM25.2 35.8L34.6 41.2V30.4L25.2 35.8Z"
+        fill="url(#sl-metal-light)"
+      />
+      <path d="M55.8 11.9L66.2 17.9V62.4L55.8 68.4V11.9Z" fill="url(#sl-metal-shade)" />
+    </g>
+
+    <text x="70" y="23" fill="#fafafa" font-family="'Space Grotesk', system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="2.4">
+      SENS LABS // HLT-02
+    </text>
+    <text x="70" y="44" fill="#a1a1aa" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" letter-spacing="1.2">
+      TISS v3.05 &amp; v4.01 • TABELA 38 ANS • CENTAVOS INTEIROS
+    </text>
+
+    <rect x="868" y="8" width="204" height="32" rx="4" fill="#18181b" stroke="#a1a1aa" stroke-opacity="0.35" />
+    <rect x="882" y="20" width="8" height="8" rx="1" fill="#34d399" />
+    <text x="900" y="29" fill="#e4e4e7" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" letter-spacing="1">
+      AUDITORIA DETERMINÍSTICA
+    </text>
+  </g>
+
+  <!-- Left Content Column -->
+  <g transform="translate(64 164)">
+    <rect x="0" y="0" width="332" height="28" rx="2" fill="#1e1e22" stroke="#71717a" stroke-opacity="0.45" />
+    <text x="14" y="18" fill="#e4e4e7" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" letter-spacing="1.5">
+      PREVENÇÃO DE GLOSAS MÉDICAS B2B
+    </text>
+
+    <text x="0" y="84" fill="#fafafa" font-family="'Space Grotesk', system-ui, sans-serif" font-size="52" font-weight="700" letter-spacing="-1">
+      GLOSAZERO
+    </text>
+    <text x="0" y="132" fill="#e4e4e7" font-family="'Space Grotesk', system-ui, sans-serif" font-size="28" font-weight="600" letter-spacing="-0.4">
+      AUDITORIA TISS AUTOMATIZADA
+    </text>
+
+    <text x="0" y="176" fill="#a1a1aa" font-family="'Inter', system-ui, sans-serif" font-size="18" font-weight="400">
+      Barreira pré-envio de lotes XML, detecção de guias omissas
+    </text>
+    <text x="0" y="203" fill="#a1a1aa" font-family="'Inter', system-ui, sans-serif" font-size="18" font-weight="400">
+      e geração oficial de loteRecursoGlosa com &lt;ans:hash&gt; MD5.
+    </text>
+
+    <!-- Key Metrics Strip -->
+    <g transform="translate(0 246)">
+      <rect x="0" y="0" width="194" height="88" rx="4" fill="#18181b" stroke="#71717a" stroke-opacity="0.4" />
+      <text x="16" y="28" fill="#a1a1aa" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">
+        GLOSAS EVITADAS / LOTE
+      </text>
+      <text x="16" y="64" fill="#34d399" font-family="'JetBrains Mono', monospace" font-size="26" font-weight="700">
+        R$ 14.820,00
+      </text>
+
+      <rect x="210" y="0" width="194" height="88" rx="4" fill="#18181b" stroke="#71717a" stroke-opacity="0.4" />
+      <text x="226" y="28" fill="#a1a1aa" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">
+        PRECISÃO FINANCEIRA
+      </text>
+      <text x="226" y="64" fill="#fafafa" font-family="'JetBrains Mono', monospace" font-size="24" font-weight="700">
+        ZERO FLOAT
+      </text>
+
+      <rect x="420" y="0" width="194" height="88" rx="4" fill="#18181b" stroke="#71717a" stroke-opacity="0.4" />
+      <text x="436" y="28" fill="#a1a1aa" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">
+        EXPORTAÇÃO OFICIAL
+      </text>
+      <text x="436" y="64" fill="#e4e4e7" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700">
+        XML + PDF ANS
+      </text>
+    </g>
+  </g>
+
+  <!-- Right Vector Card: Preventive Firewall & Approved Guide Stamp -->
+  <g transform="translate(722 152)">
+    <rect x="0" y="0" width="414" height="362" rx="6" fill="#18181b" stroke="#71717a" stroke-opacity="0.5" />
+    <rect x="0" y="0" width="414" height="38" rx="4" fill="#1e1e22" />
+    <line x1="0" y1="38" x2="414" y2="38" stroke="#71717a" stroke-opacity="0.35" />
+    <text x="18" y="24" fill="#e4e4e7" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600">
+      FIREWALL TISS PRÉ-ENVIO // LOTE #4091
+    </text>
+
+    <!-- Barred Guide 1 -->
+    <g transform="translate(18 56)">
+      <rect x="0" y="0" width="378" height="64" rx="4" fill="#271419" stroke="#fb7185" stroke-opacity="0.55" />
+      <text x="14" y="24" fill="#fecdd3" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">
+        GUIA #4091882 • BARRADA (ANS 1401)
+      </text>
+      <text x="14" y="46" fill="#fda4af" font-family="'Inter', system-ui, sans-serif" font-size="12">
+        TUSS incompatível / ausência de senha pré-autorizada
+      </text>
+      <text x="278" y="37" fill="#fecdd3" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">
+        R$ 4.850,00
+      </text>
+    </g>
+
+    <!-- Barred Guide 2 -->
+    <g transform="translate(18 132)">
+      <rect x="0" y="0" width="378" height="64" rx="4" fill="#271419" stroke="#fb7185" stroke-opacity="0.55" />
+      <text x="14" y="24" fill="#fecdd3" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">
+        GUIA #4091904 • BARRADA (ANS 1006)
+      </text>
+      <text x="14" y="46" fill="#fda4af" font-family="'Inter', system-ui, sans-serif" font-size="12">
+        Carteirinha vencida na data da execução
+      </text>
+      <text x="278" y="37" fill="#fecdd3" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">
+        R$ 8.490,00
+      </text>
+    </g>
+
+    <!-- Barred Guide 3 -->
+    <g transform="translate(18 208)">
+      <rect x="0" y="0" width="378" height="64" rx="4" fill="#271419" stroke="#fb7185" stroke-opacity="0.55" />
+      <text x="14" y="24" fill="#fecdd3" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">
+        GUIA #4091931 • BARRADA (ANS 1801)
+      </text>
+      <text x="14" y="46" fill="#fda4af" font-family="'Inter', system-ui, sans-serif" font-size="12">
+        Subpagamento TUSS e CBO incompatível
+      </text>
+      <text x="278" y="37" fill="#fecdd3" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700">
+        R$ 1.480,00
+      </text>
+    </g>
+
+    <!-- Approved Seal Banner -->
+    <g transform="translate(18 286)">
+      <rect x="0" y="0" width="378" height="58" rx="4" fill="#06281e" stroke="#34d399" stroke-opacity="0.6" />
+      <path d="M 22 29 L 30 37 L 44 21" stroke="#34d399" stroke-width="3" stroke-linecap="square" fill="none" />
+      <text x="58" y="25" fill="#d1fae5" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">
+        39/42 GUIAS APROVADAS + MD5 ÍNTEGRO
+      </text>
+      <text x="58" y="44" fill="#6ee7b7" font-family="'JetBrains Mono', monospace" font-size="11">
+        Economia salva antes do envio: R$ 14.820,00
+      </text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="546" x2="1136" y2="546" stroke="#71717a" stroke-opacity="0.28" />
+  <text x="64" y="576" fill="#71717a" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600">
+    FATURAMENTO HOSPITALAR • CLÍNICAS MÉDICAS • LABORATÓRIOS • HOSPITAIS-DIA
+  </text>
+  <text x="904" y="576" fill="#e4e4e7" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600">
+    glosazero.senslabs.com.br
+  </text>
+</svg>

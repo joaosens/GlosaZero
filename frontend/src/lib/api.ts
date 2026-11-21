@@ -134,14 +134,6 @@ export interface ReturnUploadResponse {
   encoding: string;
 }
 
-export interface SampleFileInfo {
-  filename: string;
-  kind: "BILLING_XML" | "RETURN_XML" | "TUSS_CSV";
-  encoding: string;
-  size_bytes: number;
-  description: string;
-}
-
 export interface DashboardInsurerBreakdown {
   insurer_id: number;
   ans_code: string;
@@ -373,18 +365,6 @@ export async function registerAccount(payload: {
   return res;
 }
 
-export async function demoQuickLogin(
-  resetToFree: boolean = false
-): Promise<AuthTokenResponse> {
-  const res = await requestJson<AuthTokenResponse>("/api/auth/demo-login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ reset_to_free: resetToFree }),
-  });
-  setStoredToken(res.access_token);
-  return res;
-}
-
 export async function createBillingCheckout(): Promise<BillingCheckoutResponse> {
   return requestJson<BillingCheckoutResponse>("/api/billing/checkout", {
     method: "POST",
@@ -407,16 +387,6 @@ export async function fetchDashboard(): Promise<DashboardData> {
 
 export async function fetchInsurerRanking(): Promise<InsurerGlosaRankingItem[]> {
   return requestJson<InsurerGlosaRankingItem[]>("/api/insurers/ranking");
-}
-
-export async function triggerDemoSeed(): Promise<{
-  seeded: boolean;
-  insurers_count: number;
-  tuss_rules_count: number;
-  glosas_open_count: number;
-  total_open_glosa_cents: number;
-}> {
-  return requestJson("/api/demo/seed", { method: "POST" });
 }
 
 export async function fetchInsurers(): Promise<Insurer[]> {
@@ -472,24 +442,6 @@ export async function importTussCsv(
     method: "POST",
     body: formData,
   });
-}
-
-export async function fetchSampleFiles(): Promise<SampleFileInfo[]> {
-  return requestJson<SampleFileInfo[]>("/api/tiss/samples");
-}
-
-export async function fetchSampleFileBlob(filename: string): Promise<Blob> {
-  const res = await fetch(
-    `${API_BASE}/api/tiss/samples/${encodeURIComponent(filename)}`,
-    {
-      headers: buildHeaders(),
-      cache: "no-store",
-    }
-  );
-  if (!res.ok) {
-    throw new Error(`Falha ao baixar arquivo de exemplo ${filename}`);
-  }
-  return res.blob();
 }
 
 export async function uploadBillingXml(file: File): Promise<BillingUploadResponse> {
@@ -600,8 +552,4 @@ export function getAppealPdfUrl(
   mode: "full" | "ans_notice" = "full"
 ): string {
   return `${API_BASE}${getAppealPdfPath(appealId, mode)}`;
-}
-
-export function getSampleDownloadUrl(filename: string): string {
-  return `${API_BASE}/api/tiss/samples/${encodeURIComponent(filename)}`;
 }

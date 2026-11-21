@@ -12,7 +12,7 @@ import {
   LogIn,
   LogOut,
   Scale,
-  Sparkles,
+  UserPlus,
 } from "lucide-react";
 import { useAuthPaywall } from "@/components/AuthPaywallContext";
 
@@ -83,7 +83,6 @@ export function Navbar() {
     authMe,
     openAuthModal,
     openPaywallModal,
-    handleDemoQuickLogin,
     handleLogout,
   } = useAuthPaywall();
 
@@ -161,15 +160,6 @@ export function Navbar() {
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={() => void handleDemoQuickLogin(true)}
-            className="inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-zinc-200/60"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-slate-600" />
-            Acesso Rápido Demo
-          </button>
-
           {authMe?.is_authenticated ? (
             <button
               type="button"
@@ -180,14 +170,28 @@ export function Navbar() {
               Sair
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={openAuthModal}
-              className="inline-flex items-center gap-1 rounded-md border border-obsidian bg-obsidian px-2.5 py-1.5 text-xs font-semibold text-ice hover:bg-graphite"
-            >
-              <LogIn className="h-3.5 w-3.5" />
-              Entrar
-            </button>
+            <div className="flex items-center gap-1.5">
+              <Link
+                href="/register"
+                className="inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-obsidian hover:bg-zinc-200/60"
+              >
+                <UserPlus className="h-3.5 w-3.5" />
+                Criar Conta
+              </Link>
+              <Link
+                href="/login"
+                onClick={(e) => {
+                  if (pathname === "/login") {
+                    e.preventDefault();
+                    openAuthModal();
+                  }
+                }}
+                className="inline-flex items-center gap-1 rounded-md border border-obsidian bg-obsidian px-2.5 py-1.5 text-xs font-semibold text-ice hover:bg-graphite"
+              >
+                <LogIn className="h-3.5 w-3.5" />
+                Acessar Painel
+              </Link>
+            </div>
           )}
         </div>
       </div>
