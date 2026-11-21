@@ -6,6 +6,7 @@ from collections import defaultdict
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlmodel import Session, select
 
+from app.config import get_settings
 from app.db import get_session
 from app.models.entities import (
     BilledGuide,
@@ -187,6 +188,7 @@ def get_dashboard(
     ctx: TenantContext = Depends(get_tenant_context),
     session: Session = Depends(get_session),
 ) -> DashboardResponse:
+    settings = get_settings()
     today = dt.date.today()
     insurers = list(
         session.exec(
@@ -241,7 +243,7 @@ def get_dashboard(
             days_remaining, is_expired, _ = compute_sla_metrics(
                 g.deadline_date, g.glosa_cents, reference_date=today
             )
-            if not is_expired and days_remaining <= 7:
+            if not is_expired and days_remaining <= settings.SLA_URGENT_DAYS_THRESHOLD:
                 urgent_7d_cents += g.glosa_cents
                 urgent_7d_count += 1
 
@@ -378,6 +380,7 @@ def list_glosas(
         if b.id is not None
     }
 
+    settings = get_settings()
     today = dt.date.today()
     enriched: list[GlosaItemRead] = []
     for g in glosas:
@@ -389,13 +392,19 @@ def list_glosas(
         batch = batches.get(guide.batch_id)
         row = _enrich_glosa_row(g, ins, guide, billed_item, batch, reference_date=today)
 
-        if sla_bucket == "CRITICAL" and (row.is_expired or row.days_remaining > 5):
-            continue
-        if sla_bucket == "WARNING" and (
-            row.is_expired or row.days_remaining <= 5 or row.days_remaining > 15
+        if sla_bucket == "CRITICAL" and (
+            row.is_expired or row.days_remaining > settings.SLA_CRITICAL_DAYS_THRESHOLD
         ):
             continue
-        if sla_bucket == "ON_TIME" and (row.is_expired or row.days_remaining <= 15):
+        if sla_bucket == "WARNING" and (
+            row.is_expired
+            or row.days_remaining <= settings.SLA_CRITICAL_DAYS_THRESHOLD
+            or row.days_remaining > settings.SLA_WARNING_DAYS_THRESHOLD
+        ):
+            continue
+        if sla_bucket == "ON_TIME" and (
+            row.is_expired or row.days_remaining <= settings.SLA_WARNING_DAYS_THRESHOLD
+        ):
             continue
         if sla_bucket == "EXPIRED" and not row.is_expired:
             continue

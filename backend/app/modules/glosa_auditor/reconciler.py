@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from sqlmodel import Session, select
 
+from app.config import get_settings
 from app.models.entities import (
     BilledGuide,
     BilledItem,
@@ -232,6 +233,7 @@ def reconcile_return_demonstrativo(
     deadline_date = parsed.statement_date + dt.timedelta(
         days=insurer.appeal_deadline_days
     )
+    tolerance_cents = get_settings().UNDERPAYMENT_TOLERANCE_CENTS
 
     tuss_rules = session.exec(
         select(TussPriceRule).where(TussPriceRule.insurer_id == insurer.id)
@@ -380,7 +382,7 @@ def reconcile_return_demonstrativo(
 
             elif (
                 unit_tuss_cents > 0
-                and paid_cents < agreed_total_cents - UNDERPAYMENT_TOLERANCE_CENTS
+                and paid_cents < agreed_total_cents - tolerance_cents
             ):
                 glosa_cents = agreed_total_cents - paid_cents
                 guide_has_glosa = True

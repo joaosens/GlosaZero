@@ -3,6 +3,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from sqlmodel import Session, select
 
+from app.config import get_settings
 from app.db import get_session
 from app.models.entities import HealthInsurer, TussPriceRule
 from app.modules.saas_auth import TenantContext, get_tenant_context
@@ -154,6 +155,12 @@ async def import_tuss_csv(
         raise HTTPException(status_code=404, detail="Operadora não encontrada.")
 
     raw_bytes = await file.read()
+    max_mb = get_settings().MAX_UPLOAD_MB
+    if len(raw_bytes) > max_mb * 1024 * 1024:
+        raise HTTPException(
+            status_code=413,
+            detail=f"Arquivo CSV excede o limite máximo permitido de {max_mb} MB.",
+        )
     try:
         imported, updated = import_tuss_csv_bytes(
             session, insurer_id, raw_bytes, tenant_id=ctx.tenant_id

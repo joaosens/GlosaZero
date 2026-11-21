@@ -57,31 +57,42 @@ def verify_password(password: str, stored_hash: str) -> bool:
     return hmac.compare_digest(dk.hex(), expected_hex)
 
 
+_JWT_HASHES = {
+    "HS256": hashlib.sha256,
+    "HS384": hashlib.sha384,
+    "HS512": hashlib.sha512,
+}
+
+
 def encode_jwt(payload: dict[str, Any], secret: str | None = None, exp_seconds: int | None = None) -> str:
     settings = get_settings()
     key = (secret or settings.JWT_SECRET).encode("utf-8")
-    ttl = exp_seconds if exp_seconds is not None else settings.JWT_EXP_SECONDS
+    alg = settings.JWT_ALGORITHM.upper()
+    hash_fn = _JWT_HASHES.get(alg, hashlib.sha256)
+    ttl = exp_seconds if exp_seconds is not None else settings.jwt_exp_seconds
     now_ts = int(datetime.now(timezone.utc).timestamp())
     body_claims = dict(payload)
     body_claims.setdefault("iat", now_ts)
     body_claims.setdefault("exp", now_ts + ttl)
 
-    header_b64 = _b64url_encode(json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode("utf-8"))
+    header_b64 = _b64url_encode(json.dumps({"alg": alg, "typ": "JWT"}, separators=(",", ":")).encode("utf-8"))
     payload_b64 = _b64url_encode(json.dumps(body_claims, separators=(",", ":"), sort_keys=True).encode("utf-8"))
     signing_input = f"{header_b64}.{payload_b64}".encode("ascii")
-    sig = hmac.new(key, signing_input, hashlib.sha256).digest()
+    sig = hmac.new(key, signing_input, hash_fn).digest()
     return f"{header_b64}.{payload_b64}.{_b64url_encode(sig)}"
 
 
 def decode_jwt(token: str, secret: str | None = None) -> dict[str, Any]:
     settings = get_settings()
     key = (secret or settings.JWT_SECRET).encode("utf-8")
+    alg = settings.JWT_ALGORITHM.upper()
+    hash_fn = _JWT_HASHES.get(alg, hashlib.sha256)
     parts = token.split(".")
     if len(parts) != 3:
         raise HTTPException(status_code=401, detail="Token JWT inválido.")
     header_b64, payload_b64, sig_b64 = parts
     signing_input = f"{header_b64}.{payload_b64}".encode("ascii")
-    expected_sig = _b64url_encode(hmac.new(key, signing_input, hashlib.sha256).digest())
+    expected_sig = _b64url_encode(hmac.new(key, signing_input, hash_fn).digest())
     if not hmac.compare_digest(expected_sig, sig_b64):
         raise HTTPException(status_code=401, detail="Assinatura JWT inválida.")
 
@@ -114,12 +125,21 @@ def ensure_default_tenant(session: Session) -> Tenant:
 
 
 def build_pix_emv(tenant_id: str, amount_cents: int, product_name: str = "GLOSAZERO PRO") -> str:
+    settings = get_settings()
     reais = f"{amount_cents // 100}.{amount_cents % 100:02d}"
-    txid = f"GZ{tenant_id[:16].upper()}"
+    txid = f"GZ{tenant_id[:16].upper()}"[:14]
+    pix_key = settings.PIX_KEY.strip()
+    city = settings.PIX_MERCHANT_CITY.strip()[:15].upper()
+    merchant_name = product_name[:16]
+    mai_value = f"0014BR.GOV.BCB.PIX01{len(pix_key):02d}{pix_key}"
+    mai_tlv = f"26{len(mai_value):02d}{mai_value}"
+    merchant_tlv = f"59{len(merchant_name):02d}{merchant_name}"
+    city_tlv = f"60{len(city):02d}{city}"
+    add_data_val = f"05{len(txid):02d}{txid}"
+    add_data_tlv = f"62{len(add_data_val):02d}{add_data_val}"
     return (
-        f"00020126580014BR.GOV.BCB.PIX0136finops-saas@glosazero.com.br"
-        f"520400005303986540{len(reais):02d}{reais}5802BR5916{product_name[:16]}"
-        f"6009SAO PAULO62180514{txid[:14]}6304B2C3"
+        f"000201{mai_tlv}52040000530398654{len(reais):02d}{reais}"
+        f"5802BR{merchant_tlv}{city_tlv}{add_data_tlv}6304B2C3"
     )
 
 
@@ -127,7 +147,12 @@ def verify_hmac_signature(raw_body: bytes, signature_header: str | None, secret:
     if not signature_header:
         return False
     settings = get_settings()
-    key = (secret or settings.WEBHOOK_SECRET).encode("utf-8")
+    raw_secret = (
+        secret
+        or (settings.MERCADOPAGO_WEBHOOK_SECRET or "").strip()
+        or settings.WEBHOOK_SECRET
+    )
+    key = raw_secret.encode("utf-8")
     header_clean = signature_header.strip()
 
     if "v1=" in header_clean:

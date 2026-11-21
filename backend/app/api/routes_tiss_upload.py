@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from sqlmodel import Session
 
-from app.config import SAMPLE_TISS_DIR
+from app.config import SAMPLE_TISS_DIR, get_settings
 from app.db import get_session
 from app.models.entities import HealthInsurer
 from app.modules.glosa_auditor.reconciler import (
@@ -58,6 +58,15 @@ _SAMPLE_CATALOG: list[tuple[str, str, str, str]] = [
 ]
 
 
+def _validate_upload_size(raw_bytes: bytes) -> None:
+    max_mb = get_settings().MAX_UPLOAD_MB
+    if len(raw_bytes) > max_mb * 1024 * 1024:
+        raise HTTPException(
+            status_code=413,
+            detail=f"Arquivo excede o limite máximo permitido de {max_mb} MB.",
+        )
+
+
 @router.post("/upload-billing", response_model=BillingUploadResponse)
 async def upload_billing_xml(
     file: UploadFile = File(...),
@@ -65,6 +74,7 @@ async def upload_billing_xml(
     session: Session = Depends(get_session),
 ) -> BillingUploadResponse:
     raw_bytes = await file.read()
+    _validate_upload_size(raw_bytes)
     try:
         parsed = parse_billing_xml(raw_bytes)
         result = ingest_billing_batch(session, parsed, tenant_id=ctx.tenant_id)
@@ -95,6 +105,7 @@ async def upload_return_xml(
     session: Session = Depends(get_session),
 ) -> ReturnUploadResponse:
     raw_bytes = await file.read()
+    _validate_upload_size(raw_bytes)
     try:
         parsed = parse_return_xml(raw_bytes)
         summary = reconcile_return_demonstrativo(
