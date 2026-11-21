@@ -18,6 +18,10 @@ Você é um Staff Software Engineer autônomo responsável por construir o MVP c
 
 6. **Zero Placeholders:** É proibido deixar `TODO`, `FIXME`, `pass`, funções vazias ou rotas mockadas. Rode a suíte `pytest` e o `npm run build` ao final de cada fase antes de avançar.
 
+7. **Identidade Visual & Design System Híbrido Sens Labs (Proibido Template Genérico):** É estritamente proibido desfazer, sobrescrever ou substituir o Design System da **Sens Labs** por estética genérica de template Tailwind/MUI (`rounded-xl`, `rounded-2xl`, `rounded-full` ou paleta `indigo`/`blue` padrão). Qualquer manutenção ou refatoração de frontend DEVE preservar os tokens de `tailwind.config.js` / `tailwind.config.ts` e `globals.css`, o monograma hexagonal oficial `SL` e a estratégia híbrida:
+   * **Portão de Entrada (`AuthLayout.tsx`, `/login` e modais de auth/paywall em `AuthPaywallContext.tsx`):** 100% Dark Mode Sens Labs (`obsidian #121214`, `graphite #18181b`, `elevated #1e1e22`, `steel #71717a`, `titanium #a1a1aa`, `silver #e4e4e7`, `ice #fafafa`, fundo `bg-blueprint-grid`, hairline metálico superior e corner brackets técnicos).
+   * **Chão de Fábrica (`DashboardLayout.tsx`, `Navbar.tsx` e Painéis de Auditoria):** Light Mode B2B de alta legibilidade (`bg-slate-50`, superfícies frias `bg-zinc-100`, cards `bg-white border-slate-200`, ações primárias em `bg-obsidian text-ice hover:bg-graphite`), geometria seca e afiada (`rounded-md` e `rounded-sm`), tipografia técnica (`font-display` *Space Grotesk* em títulos, `font-sans` *Inter* em tabelas/corpo, `font-mono tabular-nums` *JetBrains Mono* em códigos TUSS, ANS, guias, hashes MD5 e valores em R\$) e badges de status/SLA dessaturados (`emerald-50/75 border-emerald-300/80 text-emerald-800`, `amber-50/75 border-amber-300/80 text-amber-800`, `rose-50/75 border-rose-300/80 text-rose-800`).
+
 ## 1. Visão do Produto & Core Loop
 
 Clínicas médicas, laboratórios de imagem, clínicas de oncologia/terapia ABA e hospitais-dia que faturam entre R\$ 100 mil e R$ 800 mil/mês perdem de $5\%$ a $12\%$ do faturamento líquido em glosas administrativas, cortes parciais de tabela TUSS e "glosas silenciosas" (guias inteiras enviadas no lote que simplesmente somem no demonstrativo da operadora). O faturamento perde os prazos contratuais de contestação ($30$ a $60$ dias) por não conseguir cruzar os XMLs na mão nem montar o XML oficial de `guiaRecursoGlosa`.
@@ -100,15 +104,21 @@ glosa-zero/
     ├── package.json
     ├── tsconfig.json
     ├── next.config.mjs
+    ├── tailwind.config.js
+    ├── tailwind.config.ts
     └── src/
         ├── app/
+        │   ├── globals.css
         │   ├── layout.tsx
+        │   ├── login/page.tsx          # Portão de Entrada (AuthLayout Dark Mode Sens Labs)
         │   ├── page.tsx                # Dashboard CFO/Faturamento: Receita Faturada vs. Glosada, R$ em Risco < 7 dias, Ranking de Operadoras
         │   ├── upload/page.tsx         # Central de Conciliação TISS (Upload pareado de XML Envio + XML Retorno + Simulador 1-Clique)
         │   ├── glosas/page.tsx         # Mesa de Recursos: Seleção em lote, Editor assistido Tabela 38 ANS, Filtro por SLA e Geração de Lote
         │   ├── appeals/page.tsx        # Histórico de Lotes de Recurso Gerados (Download XML TISS + Espelho PDF + Baixa de Deferimento)
         │   └── insurers/page.tsx       # Cadastro de Convênios (Registro ANS, Prazos) e Tabela de Preços TUSS
         ├── components/
+        │   ├── AuthLayout.tsx          # Shell Dark Mode Sens Labs para Login/Portão de Entrada
+        │   ├── DashboardLayout.tsx     # Shell Light Mode "Chão de Fábrica" com monograma SL, cantos secos e superfícies zinc/slate
         │   ├── TissXmlDropzone.tsx     # Validação instantânea no cliente (checa raiz mensagemTISS e identifica Envio vs. Demonstrativo)
         │   ├── SlaCountdownBadge.tsx   # Semáforo de prescrição (Crítico <= 5 dias, Atenção <= 15 dias, No Prazo, Prescrito)
         │   ├── AppealJustificationModal.tsx
@@ -274,7 +284,7 @@ Mapear em dicionário determinístico pelo menos **18 códigos reais e de alta i
 
 ## 6. Experiência de Usuário (Frontend Next.js)
 
-Design B2B HealthTech / Finanças Hospitalares de altíssima credibilidade: fundo `bg-slate-50`, cartões `bg-white border-slate-200`, azul petróleo/índigo para ações principais, vermelho coral para risco de prescrição ($\le 5$ dias), verde esmeralda para valores recuperáveis de alta reversibilidade e tipografia `tabular-nums` obrigatória em todos os valores R\$, códigos TUSS, números de guia e hashes TISS.
+Design System Híbrido **Sens Labs** (estritamente preservado nas refatorações): **Portão de Entrada (`AuthLayout.tsx`, `/login` e modais dark em `AuthPaywallContext.tsx`)** em Dark Mode metálico (`obsidian`/`graphite`, `blueprint-grid`, hairline e corner brackets) e **Chão de Fábrica (`DashboardLayout.tsx` + painéis B2B)** em Light Mode de alta densidade (`bg-slate-50`, superfícies `bg-zinc-100`, cards `bg-white border-slate-200`, ações principais em `bg-obsidian text-ice`, geometria seca `rounded-md`/`rounded-sm` sem `rounded-xl`/`rounded-2xl`/`rounded-full`, verde esmeralda/âmbar/vermelho dessaturados para status/SLA e tipografia `Space Grotesk` + `Inter` + `JetBrains Mono tabular-nums` em todos os valores R\$, códigos TUSS, números de guia e hashes TISS).
 
 1. **Dashboard de Receita & Glosas (`/`):**
 
@@ -371,3 +381,5 @@ O trabalho só estará concluído quando TODOS os itens abaixo forem verdadeiros
 4. O motor detecta com precisão os 3 tipos de vazamento financeiro médico: glosa explícita (Tabela 38 ANS), guia omitida silenciosamente no retorno e subpagamento da tabela TUSS contratada.
 
 5. O arquivo `loteRecursoGlosa.xml` exportado é XML TISS v4.01.00 bem-formado, codificado corretamente, com justificativas técnicas parametrizadas e tag `<ans:epilogo><ans:hash>` matematicamente íntegra, acompanhado do Espelho PDF correspondente.
+
+6. O frontend preserva integralmente o **Design System Híbrido Sens Labs** (`AuthLayout.tsx` Dark Mode + `DashboardLayout.tsx` Light Mode, `tailwind.config.js` com tokens Sens Labs, geometria seca `rounded-md`/`rounded-sm`, tipografia `Space Grotesk` + `Inter` + `JetBrains Mono` e badges dessaturados, com zero `rounded-xl`, `rounded-2xl`, `rounded-full` ou regressão para estética Tailwind genérica).
