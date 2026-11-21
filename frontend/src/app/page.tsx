@@ -65,7 +65,7 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-obsidian">
             Auditoria de Faturamento &amp; Recuperação de Glosas
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -78,14 +78,14 @@ export default function DashboardPage() {
             type="button"
             onClick={() => void load()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-zinc-100 disabled:opacity-60"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Atualizar
           </button>
           <Link
             href="/glosas"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-indigo-700"
+            className="inline-flex items-center gap-1.5 rounded-md bg-obsidian px-4 py-2 text-xs font-semibold text-ice transition hover:bg-graphite"
           >
             Ir para Mesa de Recursos
             <ArrowRight className="h-3.5 w-3.5" />
@@ -94,7 +94,7 @@ export default function DashboardPage() {
       </div>
 
       {error && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-rose-300/80 bg-rose-50/75 p-4 text-sm text-rose-800">
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
@@ -102,7 +102,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={() => void load()}
-            className="rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+            className="rounded-md border border-rose-300/80 bg-white px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-50"
           >
             Tentar novamente
           </button>
@@ -114,19 +114,19 @@ export default function DashboardPage() {
           {[1, 2, 3, 4].map((idx) => (
             <div
               key={idx}
-              className="h-32 animate-pulse rounded-xl border border-slate-200 bg-white p-5"
+              className="h-32 animate-pulse rounded-md border border-slate-200 bg-white p-5"
             />
           ))}
         </div>
       ) : data ? (
         <>
           {data.total_billed_cents === 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-indigo-200 bg-indigo-50/70 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-slate-300 bg-zinc-100/80 p-5">
               <div>
-                <h2 className="text-sm font-semibold text-indigo-950">
+                <h2 className="font-display text-sm font-semibold text-obsidian">
                   Base pronta para auditoria TISS
                 </h2>
-                <p className="mt-0.5 text-xs text-indigo-800">
+                <p className="mt-0.5 text-xs text-slate-600">
                   Importe XMLs reais em Conciliação TISS ou carregue o conjunto oficial de demonstração com 2 operadoras e 37 guias.
                 </p>
               </div>
@@ -134,7 +134,7 @@ export default function DashboardPage() {
                 type="button"
                 onClick={() => void handleDemoSeed()}
                 disabled={seeding}
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                className="rounded-md bg-obsidian px-4 py-2 text-xs font-semibold text-ice transition hover:bg-graphite disabled:opacity-60"
               >
                 {seeding ? "Processando..." : "Carregar Base de Demonstração"}
               </button>
@@ -143,12 +143,12 @@ export default function DashboardPage() {
 
           {/* 4 KPI Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="rounded-md border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Total Recuperável em Aberto
                 </span>
-                <div className="rounded-lg bg-emerald-50 p-2 text-emerald-700">
+                <div className="rounded-sm border border-emerald-300/80 bg-emerald-50/75 p-2 text-emerald-800">
                   <Wallet className="h-4 w-4" />
                 </div>
               </div>
@@ -163,12 +163,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-rose-200 bg-rose-50/40 p-5 shadow-xs">
+            <div className="rounded-md border border-rose-300/80 bg-rose-50/40 p-5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wide text-rose-700">
                   Urgente: Prescreve em &le; 7 Dias
                 </span>
-                <div className="rounded-lg bg-rose-100 p-2 text-rose-700">
+                <div className="rounded-sm border border-rose-300/80 bg-rose-50/75 p-2 text-rose-800">
                   <ShieldAlert className="h-4 w-4" />
                 </div>
               </div>
@@ -180,12 +180,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="rounded-md border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Guias Omissas (Silenciosa)
                 </span>
-                <div className="rounded-lg bg-amber-50 p-2 text-amber-700">
+                <div className="rounded-sm border border-amber-300/80 bg-amber-50/75 p-2 text-amber-800">
                   <EyeOff className="h-4 w-4" />
                 </div>
               </div>
@@ -201,12 +201,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="rounded-md border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Índice Geral de Glosa
                 </span>
-                <div className="rounded-lg bg-indigo-50 p-2 text-indigo-700">
+                <div className="rounded-sm border border-slate-300 bg-zinc-100 p-2 text-obsidian">
                   <Percent className="h-4 w-4" />
                 </div>
               </div>
@@ -228,10 +228,10 @@ export default function DashboardPage() {
               <InsurerLeakageChart items={data.insurer_breakdown} />
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-5">
+            <div className="rounded-md border border-slate-200 bg-white p-6 lg:col-span-5">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
-                  <h2 className="text-base font-semibold text-slate-900">
+                  <h2 className="font-display text-base font-semibold text-obsidian">
                     Top 5 Motivos Tabela 38 ANS
                   </h2>
                   <p className="text-xs text-slate-500">
@@ -240,7 +240,7 @@ export default function DashboardPage() {
                 </div>
                 <Link
                   href="/glosas"
-                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                  className="text-xs font-semibold text-obsidian underline-offset-2 hover:underline"
                 >
                   Ver fila &rarr;
                 </Link>
@@ -260,7 +260,7 @@ export default function DashboardPage() {
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-white">
+                          <span className="rounded-sm bg-obsidian px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-ice">
                             {reason.ans_glosa_code}
                           </span>
                           <span className="text-[11px] font-medium text-slate-500">

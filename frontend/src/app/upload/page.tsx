@@ -124,7 +124,7 @@ export default function UploadPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-obsidian">
             Central de Conciliação XML TISS
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -136,7 +136,7 @@ export default function UploadPage() {
           type="button"
           onClick={() => void handleSimulateSampleReconciliation()}
           disabled={simulating || submitting}
-          className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-slate-800 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-md border border-graphite bg-obsidian px-4 py-2.5 text-xs font-semibold text-ice transition hover:bg-graphite disabled:opacity-60"
         >
           <Sparkles className="h-3.5 w-3.5 text-amber-300" />
           {simulating
@@ -173,7 +173,7 @@ export default function UploadPage() {
         </div>
 
         {error && (
-          <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">
+          <div className="rounded-md border border-rose-300/80 bg-rose-50/75 px-4 py-3 text-sm font-medium text-rose-800">
             {error}
           </div>
         )}
@@ -182,7 +182,7 @@ export default function UploadPage() {
           <button
             type="submit"
             disabled={submitting || simulating || (!billingFile && !returnFile)}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-700 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-md bg-obsidian px-5 py-2.5 text-sm font-semibold text-ice transition hover:bg-graphite disabled:opacity-50"
           >
             <Play className="h-4 w-4" />
             {submitting
@@ -195,10 +195,10 @@ export default function UploadPage() {
       {(billingResult || returnResult) && (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {billingResult && (
-            <div className="rounded-xl border border-emerald-200 bg-white p-5 shadow-xs">
+            <div className="rounded-md border border-emerald-300/80 bg-white p-5">
               <div className="flex items-center gap-2 text-emerald-700">
                 <CheckCircle2 className="h-5 w-5" />
-                <h2 className="text-sm font-bold">
+                <h2 className="font-display text-sm font-bold">
                   Passo 1 Concluído — Lote {billingResult.batch_number}
                 </h2>
               </div>
@@ -234,18 +234,18 @@ export default function UploadPage() {
           )}
 
           {returnResult && (
-            <div className="rounded-xl border border-indigo-200 bg-white p-5 shadow-xs">
+            <div className="rounded-md border border-slate-300 bg-white p-5">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-indigo-700">
+                <div className="flex items-center gap-2 text-obsidian">
                   <CheckCircle2 className="h-5 w-5" />
-                  <h2 className="text-sm font-bold">
+                  <h2 className="font-display text-sm font-bold">
                     Passo 2 Concluído — Protocolo {returnResult.return_protocol} (TISS v
                     {returnResult.tiss_version})
                   </h2>
                 </div>
                 <Link
                   href="/glosas"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-obsidian underline-offset-2 hover:underline"
                 >
                   Abrir Mesa de Recursos
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -253,25 +253,25 @@ export default function UploadPage() {
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
-                <div className="rounded-lg bg-slate-50 p-2.5">
+                <div className="rounded-sm border border-slate-200/80 bg-zinc-100/70 p-2.5">
                   <span className="text-slate-500">Glosas Tabela 38</span>
                   <p className="mt-0.5 font-mono text-base font-bold tabular-nums text-rose-700">
                     {returnResult.explicit_count}
                   </p>
                 </div>
-                <div className="rounded-lg bg-slate-50 p-2.5">
+                <div className="rounded-sm border border-slate-200/80 bg-zinc-100/70 p-2.5">
                   <span className="text-slate-500">Subpagto TUSS</span>
                   <p className="mt-0.5 font-mono text-base font-bold tabular-nums text-amber-700">
                     {returnResult.tuss_underpayment_count}
                   </p>
                 </div>
-                <div className="rounded-lg bg-slate-50 p-2.5">
+                <div className="rounded-sm border border-slate-200/80 bg-zinc-100/70 p-2.5">
                   <span className="text-slate-500">Guias Omissas</span>
                   <p className="mt-0.5 font-mono text-base font-bold tabular-nums text-rose-700">
                     {returnResult.omitted_guides_count}
                   </p>
                 </div>
-                <div className="rounded-lg bg-slate-50 p-2.5">
+                <div className="rounded-sm border border-slate-200/80 bg-zinc-100/70 p-2.5">
                   <span className="text-slate-500">Perda Auditada</span>
                   <p className="mt-0.5 font-mono text-sm font-bold tabular-nums text-slate-900">
                     {formatCentsToBRL(returnResult.total_glosa_cents)}
@@ -291,10 +291,10 @@ export default function UploadPage() {
       )}
 
       {/* Sample files for download / manual testing */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div className="rounded-md border border-slate-200 bg-white p-6">
         <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-          <FileSpreadsheet className="h-4 w-4 text-indigo-600" />
-          <h2 className="text-sm font-semibold text-slate-900">
+          <FileSpreadsheet className="h-4 w-4 text-obsidian" />
+          <h2 className="font-display text-sm font-semibold text-obsidian">
             Fixtures TISS Reais Disponíveis para Teste Manual
           </h2>
         </div>
@@ -319,7 +319,7 @@ export default function UploadPage() {
               <a
                 href={getSampleDownloadUrl(s.filename)}
                 download={s.filename}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-700 transition hover:bg-zinc-100"
               >
                 <Download className="h-3.5 w-3.5" />
                 Baixar ({Math.ceil(s.size_bytes / 1024)} KB)

@@ -21,10 +21,10 @@ import {
 import { formatCentsToBRL, formatIsoDateBR } from "@/lib/money";
 
 const STATUS_BADGES: Record<string, string> = {
-  GENERATED: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  SUBMITTED: "bg-amber-50 text-amber-800 border-amber-200",
-  PARTIALLY_PAID: "bg-sky-50 text-sky-700 border-sky-200",
-  PAID: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  GENERATED: "bg-slate-100 text-slate-700 border-slate-300",
+  SUBMITTED: "bg-amber-50/75 text-amber-800 border-amber-300/80",
+  PARTIALLY_PAID: "bg-sky-50/75 text-sky-800 border-sky-300/80",
+  PAID: "bg-emerald-50/75 text-emerald-800 border-emerald-300/80",
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -108,7 +108,7 @@ export default function AppealsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-obsidian">
             Lotes de Recurso &amp; Protocolos TISS
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -118,14 +118,14 @@ export default function AppealsPage() {
 
         <Link
           href="/glosas"
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+          className="rounded-md bg-obsidian px-4 py-2 text-xs font-semibold text-ice transition hover:bg-graphite"
         >
           Novo Lote na Mesa de Recursos
         </Link>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
           <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Lotes Gerados
           </span>
@@ -133,15 +133,15 @@ export default function AppealsPage() {
             {appeals.length}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
           <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Volume Total Contestado
           </span>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-indigo-700">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-obsidian">
             {formatCentsToBRL(totalAppealedCents)}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
           <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Deferido &amp; Recuperado
           </span>
@@ -152,17 +152,17 @@ export default function AppealsPage() {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div className="rounded-md border border-rose-300/80 bg-rose-50/75 px-4 py-3 text-sm text-rose-800">
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="rounded-md border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
           Carregando histórico de lotes...
         </div>
       ) : appeals.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
+        <div className="rounded-md border border-slate-200 bg-white p-10 text-center">
           <p className="text-sm font-medium text-slate-700">
             Nenhum lote de recurso gerado ainda.
           </p>
@@ -171,7 +171,7 @@ export default function AppealsPage() {
           </p>
           <Link
             href="/glosas"
-            className="mt-4 inline-block rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+            className="mt-4 inline-block rounded-md bg-obsidian px-4 py-2 text-xs font-semibold text-ice transition hover:bg-graphite"
           >
             Selecionar glosas
           </Link>
@@ -181,7 +181,7 @@ export default function AppealsPage() {
           {appeals.map((appeal) => (
             <div
               key={appeal.id}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+              className="rounded-md border border-slate-200 bg-white p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
@@ -190,7 +190,7 @@ export default function AppealsPage() {
                       Lote #{appeal.appeal_lot_number}
                     </h2>
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                      className={`rounded-sm border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wide ${
                         STATUS_BADGES[appeal.status] ||
                         "bg-slate-100 text-slate-700 border-slate-200"
                       }`}
@@ -225,7 +225,7 @@ export default function AppealsPage() {
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-slate-200/80 bg-zinc-100/70 px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="font-semibold text-slate-600">
                     &lt;ans:hash&gt; Epílogo MD5:
@@ -236,7 +236,7 @@ export default function AppealsPage() {
                   <button
                     type="button"
                     onClick={() => void handleCopyHash(appeal.tiss_epilogo_hash)}
-                    className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium text-indigo-600 hover:bg-indigo-50"
+                    className="inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-[11px] font-medium text-obsidian hover:bg-zinc-200/70"
                   >
                     <Copy className="h-3 w-3" />
                     {copiedHash === appeal.tiss_epilogo_hash
@@ -258,7 +258,7 @@ export default function AppealsPage() {
                         )
                       )
                     }
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-obsidian px-3 py-1.5 text-xs font-semibold text-ice transition hover:bg-graphite"
                   >
                     <FileCode2 className="h-3.5 w-3.5" />
                     XML TISS v4.01
@@ -275,7 +275,7 @@ export default function AppealsPage() {
                         )
                       )
                     }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-zinc-100"
                   >
                     <FileCode2 className="h-3.5 w-3.5" />
                     XML v3.05
@@ -292,7 +292,7 @@ export default function AppealsPage() {
                         )
                       )
                     }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-zinc-100"
                   >
                     <FileText className="h-3.5 w-3.5" />
                     Dossiê PDF
@@ -309,7 +309,7 @@ export default function AppealsPage() {
                         )
                       )
                     }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-800 hover:bg-indigo-100"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-obsidian transition hover:bg-zinc-200"
                   >
                     <FileText className="h-3.5 w-3.5" />
                     Minuta ANS (.PDF)
@@ -320,7 +320,7 @@ export default function AppealsPage() {
                       type="button"
                       disabled={updatingId === appeal.id}
                       onClick={() => void handleStatusChange(appeal, "SUBMITTED")}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-amber-300/80 bg-amber-50/75 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100 disabled:opacity-60"
                     >
                       <Send className="h-3.5 w-3.5" />
                       Marcar Protocolado
@@ -332,7 +332,7 @@ export default function AppealsPage() {
                       type="button"
                       disabled={updatingId === appeal.id}
                       onClick={() => void handleStatusChange(appeal, "PAID")}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-emerald-300/80 bg-emerald-50/75 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 disabled:opacity-60"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Registrar Deferimento / Pago

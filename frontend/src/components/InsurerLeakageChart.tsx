@@ -11,7 +11,7 @@ interface InsurerLeakageChartProps {
 export function InsurerLeakageChart({ items }: InsurerLeakageChartProps) {
   if (items.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+      <div className="rounded-md border border-slate-200 bg-white p-6 text-sm text-slate-500">
         Nenhuma operadora com faturamento auditado ainda.
       </div>
     );
@@ -20,10 +20,10 @@ export function InsurerLeakageChart({ items }: InsurerLeakageChartProps) {
   const maxBps = Math.max(1000, ...items.map((item) => item.glosa_rate_bps));
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+    <div className="rounded-md border border-slate-200 bg-white p-6">
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2 className="font-display text-base font-semibold text-obsidian">
             Vazamento Financeiro por Operadora
           </h2>
           <p className="text-xs text-slate-500">
@@ -71,10 +71,10 @@ export function InsurerLeakageChart({ items }: InsurerLeakageChartProps) {
                     </strong>
                   </span>
                   <span
-                    className={`rounded-full px-2 py-0.5 font-mono text-xs font-bold ${
+                    className={`rounded-sm border px-2 py-0.5 font-mono text-xs font-bold ${
                       isHigh
                         ? "bg-rose-50 text-rose-700"
-                        : "bg-indigo-50 text-indigo-700"
+                        : "border-slate-300 bg-zinc-100 text-obsidian"
                     }`}
                   >
                     {formatBpsToPercent(ins.glosa_rate_bps)}
@@ -82,10 +82,10 @@ export function InsurerLeakageChart({ items }: InsurerLeakageChartProps) {
                 </div>
               </div>
 
-              <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="h-2.5 w-full overflow-hidden rounded-sm bg-zinc-200">
                 <div
-                  className={`h-full rounded-full transition-all ${
-                    isHigh ? "bg-rose-500" : "bg-indigo-600"
+                  className={`h-full rounded-sm transition-all ${
+                    isHigh ? "bg-rose-700" : "bg-obsidian"
                   }`}
                   style={{ width: `${widthPct}%` }}
                 />

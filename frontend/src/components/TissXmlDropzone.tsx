@@ -103,14 +103,14 @@ export function TissXmlDropzone({
       onClick={() => {
         if (!disabled) inputRef.current?.click();
       }}
-      className={`cursor-pointer rounded-xl border-2 border-dashed p-5 transition-colors ${
+      className={`cursor-pointer rounded-md border-2 border-dashed p-5 transition-colors ${
         hasWarning
-          ? "border-rose-400 bg-rose-50/70"
+          ? "border-rose-400/80 bg-rose-50/75"
           : isOk
-            ? "border-emerald-400 bg-emerald-50/50"
+            ? "border-emerald-400/80 bg-emerald-50/60"
             : dragging
-              ? "border-indigo-500 bg-indigo-50/60"
-              : "border-slate-300 bg-white hover:border-indigo-400 hover:bg-slate-50/80"
+              ? "border-obsidian bg-zinc-100"
+              : "border-slate-300 bg-white hover:border-obsidian hover:bg-zinc-100/60"
       }`}
     >
       <input
@@ -124,12 +124,12 @@ export function TissXmlDropzone({
 
       <div className="flex items-start gap-3.5">
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-sm ${
             hasWarning
               ? "bg-rose-100 text-rose-700"
               : isOk
                 ? "bg-emerald-100 text-emerald-700"
-                : "bg-indigo-50 text-indigo-700"
+                : "border border-slate-300 bg-zinc-100 text-obsidian"
           }`}
         >
           {hasWarning ? (
@@ -146,10 +146,10 @@ export function TissXmlDropzone({
           <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>
 
           {selectedFile ? (
-            <div className="mt-3 rounded-lg border border-slate-200 bg-white/90 px-3 py-2 text-xs">
+            <div className="mt-3 rounded-sm border border-slate-200 bg-white/95 px-3 py-2 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 truncate font-medium text-slate-800">
-                  <FileCode2 className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+                <span className="flex items-center gap-1.5 truncate font-mono font-medium text-obsidian">
+                  <FileCode2 className="h-3.5 w-3.5 shrink-0 text-obsidian" />
                   <span className="truncate">{selectedFile.name}</span>
                 </span>
                 <span className="shrink-0 font-mono tabular-nums text-slate-500">
@@ -181,13 +181,13 @@ export function TissXmlDropzone({
               )}
             </div>
           ) : (
-            <p className="mt-3 text-xs font-medium text-indigo-600">
+            <p className="mt-3 font-mono text-xs font-medium text-obsidian">
               Clique para selecionar ou arraste o arquivo XML aqui
             </p>
           )}
 
           {inspection?.warningMessage && (
-            <div className="mt-2.5 flex items-start gap-2 rounded-lg border border-rose-300 bg-rose-100/80 px-3 py-2 text-xs font-medium text-rose-800">
+            <div className="mt-2.5 flex items-start gap-2 rounded-sm border border-rose-300/80 bg-rose-50/75 px-3 py-2 text-xs font-medium text-rose-800">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>{inspection.warningMessage}</span>
             </div>

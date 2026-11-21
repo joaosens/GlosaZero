@@ -186,7 +186,7 @@ export default function GlosasPage() {
     <div className="space-y-5 pb-24">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-obsidian">
             Mesa de Recursos Priorizada (SLA &amp; Valor)
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -200,7 +200,7 @@ export default function GlosasPage() {
           <button
             type="button"
             onClick={selectAllEligible}
-            className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-zinc-100"
           >
             Selecionar elegíveis no prazo
           </button>
@@ -208,7 +208,7 @@ export default function GlosasPage() {
             <button
               type="button"
               onClick={() => setSelectedIds([])}
-              className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+              className="rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-zinc-100"
             >
               Limpar seleção ({selectedIds.length})
             </button>
@@ -217,7 +217,7 @@ export default function GlosasPage() {
       </div>
 
       {createdAppeal && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-emerald-950">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-emerald-300/80 bg-emerald-50/75 p-4 text-emerald-950">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
             <div>
@@ -248,7 +248,7 @@ export default function GlosasPage() {
                   setError(err instanceof Error ? err.message : "Erro ao baixar XML.")
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
+              className="inline-flex items-center gap-1.5 rounded-md bg-emerald-800 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-900"
             >
               <Download className="h-3.5 w-3.5" />
               XML TISS v4.01
@@ -263,7 +263,7 @@ export default function GlosasPage() {
                   setError(err instanceof Error ? err.message : "Erro ao baixar XML 3.05.")
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+              className="inline-flex items-center gap-1.5 rounded-md border border-emerald-700/70 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
             >
               <Download className="h-3.5 w-3.5" />
               XML v3.05
@@ -278,7 +278,7 @@ export default function GlosasPage() {
                   setError(err instanceof Error ? err.message : "Erro ao baixar PDF.")
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+              className="inline-flex items-center gap-1.5 rounded-md border border-emerald-700/70 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
             >
               <Download className="h-3.5 w-3.5" />
               Dossiê + Minuta PDF
@@ -293,14 +293,14 @@ export default function GlosasPage() {
                   setError(err instanceof Error ? err.message : "Erro ao baixar Minuta ANS.")
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-600 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-800 hover:bg-indigo-100"
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-obsidian hover:bg-zinc-100"
             >
               <Download className="h-3.5 w-3.5" />
               Minuta Formal ANS (.PDF)
             </button>
             <Link
               href="/appeals"
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-emerald-900 underline"
+              className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-semibold text-emerald-900 underline"
             >
               Ver histórico
             </Link>
@@ -309,7 +309,7 @@ export default function GlosasPage() {
       )}
 
       {/* Filter Bar */}
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 rounded-md border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
         <div>
           <label className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
             <Filter className="h-3 w-3" /> Operadora
@@ -317,7 +317,7 @@ export default function GlosasPage() {
           <select
             value={insurerFilter}
             onChange={(e) => setInsurerFilter(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800"
+            className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800"
           >
             <option value="ALL">Todas as operadoras</option>
             {insurers.map((ins) => (
@@ -335,7 +335,7 @@ export default function GlosasPage() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800"
+            className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800"
           >
             <option value="ALL">Todas as categorias</option>
             <option value="EXPLICIT_ANS_CODE">Glosa Explícita ANS</option>
@@ -351,7 +351,7 @@ export default function GlosasPage() {
           <select
             value={reversibilityFilter}
             onChange={(e) => setReversibilityFilter(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800"
+            className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800"
           >
             <option value="ALL">Todas</option>
             <option value="ALTA">ALTA</option>
@@ -367,7 +367,7 @@ export default function GlosasPage() {
           <select
             value={slaFilter}
             onChange={(e) => setSlaFilter(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800"
+            className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800"
           >
             <option value="ALL">Todos os prazos</option>
             <option value="CRITICAL">Crítico (&le; 5 dias)</option>
@@ -384,7 +384,7 @@ export default function GlosasPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800"
+            className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800"
           >
             <option value="OPEN">Em Aberto (OPEN)</option>
             <option value="IN_APPEAL_BATCH">Em Lote de Recurso</option>
@@ -396,17 +396,17 @@ export default function GlosasPage() {
       </div>
 
       {error && (
-        <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
+        <div className="flex items-center gap-2 rounded-md border border-rose-300/80 bg-rose-50/75 px-4 py-3 text-xs font-medium text-rose-800">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* High-density operational table */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+      <div className="overflow-hidden rounded-md border border-slate-200 bg-white">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-            <thead className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            <thead className="bg-zinc-100/90 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
               <tr>
                 <th className="w-10 px-4 py-3">Sel.</th>
                 <th className="px-4 py-3">Prazo SLA</th>
@@ -445,7 +445,7 @@ export default function GlosasPage() {
                       key={item.id}
                       className={`transition-colors ${
                         checked
-                          ? "bg-indigo-50/50"
+                          ? "bg-zinc-100/90"
                           : "hover:bg-slate-50/80"
                       }`}
                     >
@@ -462,7 +462,7 @@ export default function GlosasPage() {
                                 : "Selecionar item para lote"
                           }
                           onChange={() => toggleSelect(item)}
-                          className="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 disabled:opacity-40"
+                          className="mt-1 h-4 w-4 rounded-sm border-slate-300 text-obsidian focus:ring-obsidian disabled:opacity-40"
                         />
                       </td>
                       <td className="px-4 py-3 align-top">
@@ -503,7 +503,7 @@ export default function GlosasPage() {
                       </td>
                       <td className="px-4 py-3 align-top">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-white">
+                          <span className="rounded-sm bg-obsidian px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-ice">
                             {item.ans_glosa_code}
                           </span>
                           <span
@@ -541,7 +541,7 @@ export default function GlosasPage() {
                         <button
                           type="button"
                           onClick={() => setEditingGlosa(item)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-zinc-100"
                         >
                           <FilePenLine className="h-3.5 w-3.5" />
                           Revisar Justificativa
@@ -559,7 +559,7 @@ export default function GlosasPage() {
       {/* Floating action bar */}
       {selectedIds.length > 0 && (
         <div className="fixed inset-x-0 bottom-4 z-40 mx-auto max-w-5xl px-4">
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900 px-5 py-3.5 text-white shadow-2xl">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-steel/40 bg-obsidian px-5 py-3.5 text-ice shadow-2xl">
             <div className="space-y-1">
               <p className="text-sm font-semibold tabular-nums">
                 {selectedIds.length}{" "}
@@ -589,7 +589,7 @@ export default function GlosasPage() {
               type="button"
               onClick={() => void handleGenerateAppealBatch()}
               disabled={creatingAppeal}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-indigo-400 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-md bg-ice px-4 py-2.5 text-xs font-bold text-obsidian transition hover:bg-silver disabled:opacity-60"
             >
               <FileCheck2 className="h-4 w-4" />
               {creatingAppeal
