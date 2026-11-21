@@ -7,6 +7,7 @@ import React, {
   useEffect,
   useState,
 } from "react";
+import Link from "next/link";
 import {
   CheckCircle2,
   Copy,
@@ -230,21 +231,30 @@ export function AuthPaywallProvider({
     >
       {children}
 
-      {/* Login / Register Modal */}
+      {/* Login / Register Modal — Sens Labs Dark Gate */}
       {authModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
-          <div className="w-full max-w-md overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-indigo-700" />
-                <h2 className="text-base font-semibold text-slate-900">
-                  Acesso Multi-Tenant GlosaZero
-                </h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 p-4 backdrop-blur-sm">
+          <div className="relative w-full max-w-md overflow-hidden rounded-md border border-steel/40 bg-graphite text-ice shadow-2xl">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-titanium/65 to-transparent"
+            />
+            <div className="flex items-center justify-between border-b border-steel/25 px-5 py-4">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="h-5 w-5 text-titanium" />
+                <div>
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-titanium">
+                    SENS LABS // GATEWAY
+                  </span>
+                  <h2 className="font-display text-base font-bold text-ice">
+                    Acesso Multi-Tenant GlosaZero
+                  </h2>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setAuthModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="rounded-md p-1 text-titanium hover:bg-elevated hover:text-ice"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -255,7 +265,7 @@ export function AuthPaywallProvider({
                 type="button"
                 onClick={() => handleDemoQuickLogin(true)}
                 disabled={authBusy}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-md border border-silver/30 bg-ice px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-obsidian hover:bg-silver disabled:opacity-60"
               >
                 {authBusy ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -265,22 +275,22 @@ export function AuthPaywallProvider({
                 Acesso Rápido Demo (Conta FREE SaaS + Paywall)
               </button>
 
-              <div className="relative flex py-1 items-center">
-                <div className="flex-grow border-t border-slate-200" />
-                <span className="mx-3 flex-shrink text-xs text-slate-400">
-                  ou acesse com credenciais da clínica
+              <div className="relative flex items-center py-1">
+                <div className="flex-grow border-t border-steel/30" />
+                <span className="mx-3 flex-shrink font-mono text-[10px] uppercase tracking-wider text-steel">
+                  ou credenciais da clínica
                 </span>
-                <div className="flex-grow border-t border-slate-200" />
+                <div className="flex-grow border-t border-steel/30" />
               </div>
 
-              <div className="grid grid-cols-2 rounded-lg bg-slate-100 p-1 text-xs font-medium">
+              <div className="grid grid-cols-2 gap-1 rounded-md border border-steel/35 bg-obsidian p-1 font-mono text-xs font-semibold">
                 <button
                   type="button"
                   onClick={() => setAuthTab("login")}
-                  className={`rounded-md py-1.5 ${
+                  className={`rounded-sm py-1.5 ${
                     authTab === "login"
-                      ? "bg-white text-slate-900 shadow-sm"
-                      : "text-slate-600"
+                      ? "bg-elevated text-ice shadow-xs"
+                      : "text-titanium hover:text-ice"
                   }`}
                 >
                   Entrar
@@ -288,10 +298,10 @@ export function AuthPaywallProvider({
                 <button
                   type="button"
                   onClick={() => setAuthTab("register")}
-                  className={`rounded-md py-1.5 ${
+                  className={`rounded-sm py-1.5 ${
                     authTab === "register"
-                      ? "bg-white text-slate-900 shadow-sm"
-                      : "text-slate-600"
+                      ? "bg-elevated text-ice shadow-xs"
+                      : "text-titanium hover:text-ice"
                   }`}
                 >
                   Criar Conta FREE
@@ -299,7 +309,7 @@ export function AuthPaywallProvider({
               </div>
 
               {authError && (
-                <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                <div className="rounded-md border border-rose-500/40 bg-rose-950/40 px-3 py-2 text-xs text-rose-200">
                   {authError}
                 </div>
               )}
@@ -308,7 +318,7 @@ export function AuthPaywallProvider({
                 {authTab === "register" && (
                   <>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-slate-700">
+                      <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-titanium">
                         Nome da Clínica / Hospital
                       </label>
                       <input
@@ -317,11 +327,11 @@ export function AuthPaywallProvider({
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
                         placeholder="Clínica Diagnóstica Alpha"
-                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                        className="w-full rounded-md border border-steel/45 bg-obsidian px-3 py-2 text-sm text-ice placeholder:text-steel focus:border-silver focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-slate-700">
+                      <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-titanium">
                         Responsável pelo Faturamento
                       </label>
                       <input
@@ -330,13 +340,13 @@ export function AuthPaywallProvider({
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Maria Oliveira"
-                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                        className="w-full rounded-md border border-steel/45 bg-obsidian px-3 py-2 text-sm text-ice placeholder:text-steel focus:border-silver focus:outline-none"
                       />
                     </div>
                   </>
                 )}
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-titanium">
                     E-mail
                   </label>
                   <input
@@ -345,11 +355,11 @@ export function AuthPaywallProvider({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="faturamento@clinica.com.br"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-md border border-steel/45 bg-obsidian px-3 py-2 text-sm text-ice placeholder:text-steel focus:border-silver focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-titanium">
                     Senha
                   </label>
                   <input
@@ -359,36 +369,50 @@ export function AuthPaywallProvider({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-md border border-steel/45 bg-obsidian px-3 py-2 text-sm text-ice placeholder:text-steel focus:border-silver focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={authBusy}
-                  className="w-full rounded-lg bg-indigo-700 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-800 disabled:opacity-60"
+                  className="w-full rounded-md border border-titanium/50 bg-elevated px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-ice hover:border-ice hover:bg-zinc-700 disabled:opacity-60"
                 >
                   {authTab === "login"
                     ? "Entrar na Conta"
                     : "Cadastrar Clínica FREE"}
                 </button>
               </form>
+
+              <div className="border-t border-steel/25 pt-3 text-center">
+                <Link
+                  href="/login"
+                  onClick={() => setAuthModalOpen(false)}
+                  className="font-mono text-[11px] text-titanium hover:text-ice"
+                >
+                  Abrir página de autenticação completa &rarr;
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* HTTP 402 Paywall Modal */}
+      {/* HTTP 402 Paywall Modal — Sens Labs Dark Gate */}
       {paywallOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
-          <div className="w-full max-w-lg overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
-            <div className="flex items-center justify-between bg-slate-900 px-5 py-4 text-white">
-              <div className="flex items-center gap-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 p-4 backdrop-blur-sm">
+          <div className="relative w-full max-w-lg overflow-hidden rounded-md border border-steel/40 bg-graphite text-ice shadow-2xl">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-titanium/65 to-transparent"
+            />
+            <div className="flex items-center justify-between border-b border-steel/25 bg-obsidian px-5 py-4">
+              <div className="flex items-center gap-2.5">
                 <Lock className="h-5 w-5 text-amber-400" />
                 <div>
-                  <h2 className="text-base font-semibold">
+                  <h2 className="font-display text-base font-bold text-ice">
                     Upgrade PRO — Exportação XML TISS &amp; Dossiê ANS
                   </h2>
-                  <p className="text-xs text-slate-300">
+                  <p className="font-mono text-[11px] text-titanium">
                     Bloqueio Server-Side (HTTP 402 Payment Required)
                   </p>
                 </div>
@@ -396,36 +420,36 @@ export function AuthPaywallProvider({
               <button
                 type="button"
                 onClick={() => setPaywallOpen(false)}
-                className="text-slate-400 hover:text-white"
+                className="rounded-md p-1 text-titanium hover:bg-elevated hover:text-ice"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="space-y-4 p-5 text-sm">
-              <div className="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-amber-950">
+              <div className="flex items-center justify-between rounded-md border border-amber-500/35 bg-amber-950/30 p-3.5 text-amber-100">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-300">
                     Plano GlosaZero PRO Clínicas
                   </p>
-                  <p className="mt-0.5 text-xs text-amber-900">
+                  <p className="mt-0.5 text-xs text-silver/85">
                     {paywallDetail?.message ||
                       "Libere exportação ilimitada de loteRecursoGlosa XML v3.05/v4.01 com MD5 e Minuta Formal ANS em PDF."}
                   </p>
                 </div>
                 <div className="shrink-0 pl-3 text-right">
-                  <span className="tabular-nums text-lg font-bold text-slate-900">
+                  <span className="font-mono text-lg font-bold tabular-nums text-ice">
                     {formatCentsToBRL(priceCents)}
                   </span>
-                  <span className="block text-[11px] text-slate-500">/mês</span>
+                  <span className="block font-mono text-[11px] text-titanium">/mês</span>
                 </div>
               </div>
 
               {pixCode && (
-                <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3.5">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800">
+                <div className="space-y-2 rounded-md border border-steel/35 bg-obsidian p-3.5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-silver">
                     <span className="flex items-center gap-1.5">
-                      <QrCode className="h-4 w-4 text-emerald-600" />
+                      <QrCode className="h-4 w-4 text-emerald-400" />
                       Pix Copia e Cola (Liberação Instantânea)
                     </span>
                     <button
@@ -435,21 +459,21 @@ export function AuthPaywallProvider({
                         setCopiedPix(true);
                         window.setTimeout(() => setCopiedPix(false), 1800);
                       }}
-                      className="inline-flex items-center gap-1 text-indigo-700 hover:text-indigo-800"
+                      className="inline-flex items-center gap-1 font-mono text-silver hover:text-ice"
                     >
                       <Copy className="h-3.5 w-3.5" />
                       {copiedPix ? "Copiado!" : "Copiar Pix"}
                     </button>
                   </div>
-                  <code className="block max-h-16 overflow-y-auto break-all rounded border border-slate-200 bg-white p-2 font-mono text-[11px] text-slate-700">
+                  <code className="block max-h-16 overflow-y-auto break-all rounded-sm border border-steel/30 bg-graphite p-2 font-mono text-[11px] text-silver">
                     {pixCode}
                   </code>
                 </div>
               )}
 
               {billingMessage && (
-                <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                <div className="flex items-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-950/40 px-3 py-2 text-xs text-emerald-200">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                   <span>{billingMessage}</span>
                 </div>
               )}
@@ -459,7 +483,7 @@ export function AuthPaywallProvider({
                   type="button"
                   onClick={() => handleConfirmPayment("PIX")}
                   disabled={checkoutBusy}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-600/90 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-600 disabled:opacity-60"
                 >
                   {checkoutBusy ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -472,7 +496,7 @@ export function AuthPaywallProvider({
                   type="button"
                   onClick={() => handleConfirmPayment("STRIPE")}
                   disabled={checkoutBusy}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-silver/30 bg-ice px-4 py-2.5 text-xs font-bold text-obsidian hover:bg-silver disabled:opacity-60"
                 >
                   {checkoutBusy ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -483,7 +507,7 @@ export function AuthPaywallProvider({
                 </button>
               </div>
               {checkoutData && (
-                <p className="text-center text-[11px] text-slate-400">
+                <p className="text-center font-mono text-[11px] text-steel">
                   Checkout ref: {checkoutData.txid} • Stripe Session:{" "}
                   {checkoutData.stripe_session_id}
                 </p>

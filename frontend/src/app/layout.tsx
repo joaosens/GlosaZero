@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthPaywallProvider } from "@/components/AuthPaywallContext";
-import { Navbar } from "@/components/Navbar";
+import { DashboardLayout } from "@/components/DashboardLayout";
 
 export const metadata: Metadata = {
   title: "GlosaZero | Auditoria TISS & Recurso de Glosas ANS",
@@ -18,8 +18,7 @@ export default function RootLayout({
     <html lang="pt-BR">
       <body className="min-h-screen bg-slate-50 text-slate-900">
         <AuthPaywallProvider>
-          <Navbar />
-          <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6">{children}</main>
+          <DashboardLayout>{children}</DashboardLayout>
         </AuthPaywallProvider>
       </body>
     </html>
