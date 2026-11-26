@@ -2,12 +2,15 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Play } from "lucide-react";
+import { ArrowRight, CheckCircle2, Download, Play, Sparkles } from "lucide-react";
 import { TissXmlDropzone } from "@/components/TissXmlDropzone";
 import { useAuthPaywall } from "@/components/AuthPaywallContext";
 import {
+  API_BASE,
   BillingUploadResponse,
   ReturnUploadResponse,
+  fetchSampleFileAsFile,
+  runDemoSeed,
   uploadBillingXml,
   uploadReturnXml,
 } from "@/lib/api";
@@ -21,6 +24,7 @@ export default function UploadPage() {
   const [returnMismatch, setReturnMismatch] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
+  const [simulatingSample, setSimulatingSample] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const [billingResult, setBillingResult] =
@@ -66,6 +70,38 @@ export default function UploadPage() {
     }
   }
 
+  async function handleSimulateSamplePair(
+    envioName: string,
+    retornoName: string
+  ) {
+    setSimulatingSample(true);
+    setError(null);
+    try {
+      await runDemoSeed();
+      const [envioFile, retornoFile] = await Promise.all([
+        fetchSampleFileAsFile(envioName),
+        fetchSampleFileAsFile(retornoName),
+      ]);
+      setBillingFile(envioFile);
+      setReturnFile(retornoFile);
+      setBillingMismatch(false);
+      setReturnMismatch(false);
+
+      const billRes = await uploadBillingXml(envioFile);
+      setBillingResult(billRes);
+      const retRes = await uploadReturnXml(retornoFile);
+      setReturnResult(retRes);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Erro ao simular conciliação com XMLs de exemplo."
+      );
+    } finally {
+      setSimulatingSample(false);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div>
@@ -77,6 +113,75 @@ export default function UploadPage() {
           <code className="font-mono text-xs">ans:</code>).
         </p>
       </div>
+
+      <section className="rounded-md border border-slate-200 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+              <Sparkles className="h-3.5 w-3.5 text-obsidian" />
+              SIMULAÇÃO EM 1 CLIQUE // XMLS REAIS DE AMOSTRA
+            </span>
+            <h2 className="mt-1 font-display text-sm font-bold text-obsidian">
+              Testar Conciliação Automática com Lotes TISS de Exemplo
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Carrega o par Envio + Retorno real, valida o hash TISS e exibe as perdas detectadas na hora.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={simulatingSample || submitting}
+              onClick={() =>
+                void handleSimulateSamplePair(
+                  "lote_envio_spsadt_outubro.xml",
+                  "demonstrativo_retorno_outubro.xml"
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-md bg-obsidian px-3.5 py-2 text-xs font-semibold text-ice transition hover:bg-graphite disabled:opacity-60"
+            >
+              <Play className="h-3.5 w-3.5" />
+              {simulatingSample
+                ? "Simulando..."
+                : "Simular Outubro SP/SADT (25 Guias • R$ 5.300,00)"}
+            </button>
+            <button
+              type="button"
+              disabled={simulatingSample || submitting}
+              onClick={() =>
+                void handleSimulateSamplePair(
+                  "lote_envio_consultas_novembro.xml",
+                  "demonstrativo_retorno_novembro.xml"
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-obsidian transition hover:bg-zinc-200/70 disabled:opacity-60"
+            >
+              <Play className="h-3.5 w-3.5" />
+              Simular Novembro Consultas (12 Guias • UTF-8)
+            </button>
+          </div>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+          <span className="font-mono uppercase tracking-wider text-slate-600">
+            Baixar amostras:
+          </span>
+          {[
+            "lote_envio_spsadt_outubro.xml",
+            "demonstrativo_retorno_outubro.xml",
+            "tabela_tuss_acordada.csv",
+          ].map((fname) => (
+            <a
+              key={fname}
+              href={`${API_BASE}/api/tiss/samples/${fname}`}
+              download={fname}
+              className="inline-flex items-center gap-1 rounded-sm border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-obsidian hover:bg-zinc-100"
+            >
+              <Download className="h-3 w-3" />
+              {fname}
+            </a>
+          ))}
+        </div>
+      </section>
 
       <form onSubmit={handleRunReconciliation} className="space-y-4">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

@@ -4,7 +4,7 @@
     <ans:identificacaoTransacao>
       <ans:tipoTransacao>ENVIO_LOTE_GUIAS</ans:tipoTransacao>
       <ans:sequencialTransacao>101</ans:sequencialTransacao>
-      <ans:dataRegistroTransacao>2026-10-15</ans:dataRegistroTransacao>
+      <ans:dataRegistroTransacao>2026-10-20</ans:dataRegistroTransacao>
       <ans:horaRegistroTransacao>09:15:00</ans:horaRegistroTransacao>
     </ans:identificacaoTransacao>
     <ans:origem>
@@ -28,7 +28,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1001</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-13</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-18</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8801</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -37,12 +37,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-13</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-18</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-13</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-18</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40901106</ans:codigoProcedimento>
@@ -64,7 +64,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1002</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-12</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-17</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8802</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -73,12 +73,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-12</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-17</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-12</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-17</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>41101014</ans:codigoProcedimento>
@@ -100,7 +100,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1003</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-11</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-16</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8803</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -109,12 +109,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-11</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-16</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-11</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-16</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>50000470</ans:codigoProcedimento>
@@ -136,7 +136,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1004</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-10</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-15</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8804</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -145,12 +145,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-10</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-15</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-10</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-15</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40805018</ans:codigoProcedimento>
@@ -172,7 +172,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1005</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-14</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-19</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8805</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -181,12 +181,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-14</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-19</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-14</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-19</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40901122</ans:codigoProcedimento>
@@ -208,7 +208,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1006</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-13</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-18</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8806</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -217,12 +217,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-13</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-18</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-13</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-18</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>41001010</ans:codigoProcedimento>
@@ -244,7 +244,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1007</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-12</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-17</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8807</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -253,12 +253,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-12</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-17</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-12</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-17</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40201082</ans:codigoProcedimento>
@@ -280,7 +280,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1008</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-11</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-16</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8808</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -289,12 +289,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-11</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-16</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-11</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-16</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40101010</ans:codigoProcedimento>
@@ -316,7 +316,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1009</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-10</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-15</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8809</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -325,12 +325,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-10</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-15</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-10</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-15</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>20104090</ans:codigoProcedimento>
@@ -352,7 +352,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1010</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-14</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-19</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8810</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -361,12 +361,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-14</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-19</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-14</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-19</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>30101239</ans:codigoProcedimento>
@@ -388,7 +388,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1011</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-13</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-18</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8811</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -397,12 +397,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-13</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-18</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-13</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-18</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40304361</ans:codigoProcedimento>
@@ -424,7 +424,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1012</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-12</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-17</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8812</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -433,12 +433,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-12</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-17</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-12</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-17</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40301630</ans:codigoProcedimento>
@@ -460,7 +460,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1013</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-11</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-16</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8813</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -469,12 +469,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-11</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-16</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-11</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-16</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>50000470</ans:codigoProcedimento>
@@ -496,7 +496,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1014</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-12</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-17</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8814</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -505,12 +505,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-12</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-17</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-12</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-17</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>41101014</ans:codigoProcedimento>
@@ -532,7 +532,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1015</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-11</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-16</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8815</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -541,12 +541,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-11</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-16</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-11</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-16</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40901122</ans:codigoProcedimento>
@@ -568,7 +568,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1016</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-14</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-19</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8816</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -577,12 +577,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-14</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-19</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-14</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-19</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40201120</ans:codigoProcedimento>
@@ -604,7 +604,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1017</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-13</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-18</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8817</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -613,12 +613,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-13</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-18</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-13</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-18</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>41001010</ans:codigoProcedimento>
@@ -640,7 +640,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1018</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-12</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-17</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8818</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -649,12 +649,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-12</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-17</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-12</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-17</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>50000470</ans:codigoProcedimento>
@@ -676,7 +676,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1019</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-11</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-16</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8819</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -685,12 +685,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-11</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-16</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-11</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-16</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40201082</ans:codigoProcedimento>
@@ -712,7 +712,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1020</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-14</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-19</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8820</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -721,12 +721,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-14</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-19</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-14</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-19</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40901106</ans:codigoProcedimento>
@@ -748,7 +748,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1021</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-13</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-18</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8821</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -757,12 +757,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-13</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-18</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-13</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-18</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>41101014</ans:codigoProcedimento>
@@ -784,7 +784,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1022</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-12</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-17</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8822</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -793,12 +793,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-12</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-17</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-12</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-17</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>20104090</ans:codigoProcedimento>
@@ -820,7 +820,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1023</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-11</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-16</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8823</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -829,12 +829,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-11</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-16</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-11</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-16</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40201120</ans:codigoProcedimento>
@@ -856,7 +856,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1024</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-14</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-19</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8824</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -865,12 +865,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-14</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-19</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-14</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-19</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>41101014</ans:codigoProcedimento>
@@ -892,7 +892,7 @@
           </ans:cabecalhoGuia>
           <ans:dadosAutorizacao>
             <ans:numeroGuiaOperadora>OP-326305-1025</ans:numeroGuiaOperadora>
-            <ans:dataAutorizacao>2026-10-13</ans:dataAutorizacao>
+            <ans:dataAutorizacao>2026-10-18</ans:dataAutorizacao>
             <ans:senha>AUT-2026-8825</ans:senha>
           </ans:dadosAutorizacao>
           <ans:dadosBeneficiario>
@@ -901,12 +901,12 @@
           </ans:dadosBeneficiario>
           <ans:dadosAtendimento>
             <ans:tipoAtendimento>05</ans:tipoAtendimento>
-            <ans:dataAtendimento>2026-10-13</ans:dataAtendimento>
+            <ans:dataAtendimento>2026-10-18</ans:dataAtendimento>
           </ans:dadosAtendimento>
           <ans:procedimentosExecutados>
             <ans:procedimentoExecutado>
               <ans:sequencialItem>1</ans:sequencialItem>
-              <ans:dataExecucao>2026-10-13</ans:dataExecucao>
+              <ans:dataExecucao>2026-10-18</ans:dataExecucao>
               <ans:procedimento>
                 <ans:codigoTabela>22</ans:codigoTabela>
                 <ans:codigoProcedimento>40901122</ans:codigoProcedimento>
@@ -925,6 +925,6 @@
     </ans:loteGuias>
   </ans:prestadorParaOperadora>
   <ans:epilogo>
-    <ans:hash>819d2dd092c2faa45ef93f49ac225f70</ans:hash>
+    <ans:hash>7f5c4206650402e39c6c644ddd7106e9</ans:hash>
   </ans:epilogo>
 </ans:mensagemTISS>

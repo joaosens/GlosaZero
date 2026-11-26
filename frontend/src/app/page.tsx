@@ -6,25 +6,28 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  CreditCard,
   EyeOff,
   FileCheck2,
   Percent,
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   Wallet,
 } from "lucide-react";
 import { InsurerLeakageChart } from "@/components/InsurerLeakageChart";
 import { InsurerGlosaRankingPanel } from "@/components/InsurerGlosaRankingPanel";
 import { TissAuditSimulator } from "@/components/TissAuditSimulator";
 import { useAuthPaywall } from "@/components/AuthPaywallContext";
-import { DashboardData, fetchDashboard } from "@/lib/api";
+import { DashboardData, fetchDashboard, runDemoSeed } from "@/lib/api";
 import { formatBpsToPercent, formatCentsToBRL } from "@/lib/money";
 
 export default function DashboardPage() {
-  const { authMe, authRevision } = useAuthPaywall();
+  const { authMe, authRevision, openPaywallModal } = useAuthPaywall();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [seeding, setSeeding] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -48,6 +51,23 @@ export default function DashboardPage() {
     void load();
   }, [load, authRevision]);
 
+  const handleSeedDemoData = async () => {
+    setSeeding(true);
+    setError(null);
+    try {
+      await runDemoSeed();
+      await load();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Não foi possível carregar os lotes TISS de exemplo."
+      );
+    } finally {
+      setSeeding(false);
+    }
+  };
+
   return (
     <div className="space-y-8">
       {/* B2B Hero Section — Clínicas, Laboratórios & Faturamento Hospitalar */}
@@ -64,17 +84,16 @@ export default function DashboardPage() {
             </div>
 
             <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-obsidian sm:text-3xl">
-              Auditoria TISS Automatizada para Clínicas e Hospitais: Barre Glosas Antes de Enviar ao Convênio
+              Recupere Glosas Médicas e Blinde seu Faturamento TISS Antes de Enviar ao Convênio
             </h1>
             <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-600">
-              Elimine a perda de 5% a 12% do faturamento hospitalar por códigos TUSS
-              incompatíveis, carteirinhas vencidas, glosas silenciosas e prazos de
-              recurso vencidos. Conciliação determinística em centavos inteiros com
-              geração oficial de{" "}
+              Clínicas e hospitais perdem de 5% a 12% da receita por glosas Tabela 38 ANS,
+              guias omissas no demonstrativo e pagamentos abaixo da tabela TUSS. Audite
+              seus XMLs com precisão em centavos e gere{" "}
               <code className="rounded-sm bg-zinc-100 px-1 py-0.5 font-mono text-xs text-obsidian">
                 loteRecursoGlosa.xml
               </code>{" "}
-              e dossiê PDF ANS.
+              com hash MD5 oficial ANS + Dossiê PDF em segundos.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -82,7 +101,7 @@ export default function DashboardPage() {
                 href="#simulador-auditoria-tiss"
                 className="inline-flex items-center gap-2 rounded-md bg-obsidian px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-ice transition hover:bg-graphite"
               >
-                Simular Auditoria de Lote Agora
+                Simular Auditoria em 1 Clique
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
 
@@ -109,6 +128,17 @@ export default function DashboardPage() {
                     Acessar Painel
                   </Link>
                 </>
+              )}
+
+              {(!authMe?.is_authenticated || authMe.tenant.plan_tier !== "PRO") && (
+                <button
+                  type="button"
+                  onClick={() => openPaywallModal()}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-amber-300/80 bg-amber-50/75 px-3.5 py-2.5 text-xs font-bold text-amber-900 transition hover:bg-amber-100"
+                >
+                  <CreditCard className="h-3.5 w-3.5" />
+                  Plano PRO • R$ 497/mês
+                </button>
               )}
             </div>
           </div>
@@ -212,16 +242,27 @@ export default function DashboardPage() {
                     Base pronta para auditoria TISS
                   </h3>
                   <p className="mt-0.5 text-xs text-slate-600">
-                    Envie os arquivos XML TISS reais da sua clínica em Conciliação TISS para iniciar a auditoria e gerar os indicadores.
+                    Envie os XMLs TISS da sua clínica ou carregue nossos lotes reais de exemplo (R$ 6.110,00 em glosas auditadas) em 1 clique.
                   </p>
                 </div>
-                <Link
-                  href="/upload"
-                  className="inline-flex items-center gap-1.5 rounded-md bg-obsidian px-4 py-2 text-xs font-semibold text-ice transition hover:bg-graphite"
-                >
-                  Importar Lote XML TISS
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    disabled={seeding}
+                    onClick={() => void handleSeedDemoData()}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-obsidian bg-white px-4 py-2 text-xs font-semibold text-obsidian transition hover:bg-zinc-200/60 disabled:opacity-60"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {seeding ? "Carregando exemplos..." : "Carregar Lotes TISS de Exemplo"}
+                  </button>
+                  <Link
+                    href="/upload"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-obsidian px-4 py-2 text-xs font-semibold text-ice transition hover:bg-graphite"
+                  >
+                    Importar Lote XML TISS
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
             )}
 

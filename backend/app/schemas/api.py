@@ -60,10 +60,15 @@ class BillingCheckoutResponse(BaseModel):
     txid: str
     pix_copy_paste: str
     stripe_session_id: str
+    provider: str = "MERCADOPAGO"
+    mercadopago_preference_id: str = ""
+    checkout_url: str = ""
+    pix_key: str = ""
+    pix_expiration_minutes: int = 30
 
 
 class DemoConfirmPaymentRequest(BaseModel):
-    provider: Literal["PIX", "STRIPE"] = "PIX"
+    provider: Literal["PIX", "MERCADOPAGO", "STRIPE"] = "PIX"
 
 
 class InsurerCreate(BaseModel):

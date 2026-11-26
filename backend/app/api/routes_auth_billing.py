@@ -12,6 +12,7 @@ from app.db import get_session
 from app.models.entities import HealthInsurer, PaymentWebhookEvent, Tenant, UserAccount
 from app.modules.saas_auth import (
     TenantContext,
+    build_mercadopago_checkout,
     build_pix_emv,
     encode_jwt,
     get_tenant_context,
@@ -194,6 +195,9 @@ def auth_me(ctx: TenantContext = Depends(get_tenant_context)) -> AuthMeResponse:
 def create_checkout(ctx: TenantContext = Depends(get_tenant_context)) -> BillingCheckoutResponse:
     settings = get_settings()
     txid = f"GZ{ctx.tenant_id[:16].upper()}"
+    pref_id, checkout_url = build_mercadopago_checkout(
+        ctx.tenant_id, settings.PRO_PLAN_PRICE_CENTS
+    )
     return BillingCheckoutResponse(
         tenant_id=ctx.tenant_id,
         plan_tier=ctx.plan_tier,
@@ -201,6 +205,11 @@ def create_checkout(ctx: TenantContext = Depends(get_tenant_context)) -> Billing
         txid=txid,
         pix_copy_paste=build_pix_emv(ctx.tenant_id, settings.PRO_PLAN_PRICE_CENTS),
         stripe_session_id=f"cs_live_{uuid.uuid4().hex[:18]}",
+        provider="MERCADOPAGO",
+        mercadopago_preference_id=pref_id,
+        checkout_url=checkout_url,
+        pix_key=settings.PIX_KEY,
+        pix_expiration_minutes=30,
     )
 
 
@@ -327,6 +336,49 @@ async def stripe_webhook(
         tenant_id=tenant_id,
         amount_cents=amount_cents,
         external_ref=session_ref,
+        raw_payload=raw_body.decode("utf-8", errors="replace"),
+    )
+
+
+@router.post("/billing/webhooks/mercadopago")
+async def mercadopago_webhook(
+    request: Request,
+    x_webhook_signature: str | None = Header(default=None),
+    x_signature: str | None = Header(default=None),
+    session: Session = Depends(get_session),
+) -> dict:
+    settings = get_settings()
+    raw_body = await request.body()
+    sig_header = x_webhook_signature or x_signature
+    if not verify_hmac_signature(raw_body, sig_header):
+        raise HTTPException(status_code=401, detail="Assinatura HMAC Mercado Pago inválida.")
+
+    try:
+        payload = json.loads(raw_body.decode("utf-8"))
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="Payload JSON Mercado Pago inválido.") from exc
+
+    status_str = str(payload.get("status") or payload.get("action") or "approved").upper()
+    if status_str not in ("APPROVED", "PAID", "PAYMENT.UPDATED", "PAYMENT.CREATED"):
+        return {"status": "ignored", "reason": status_str}
+
+    data_obj = payload.get("data", {}) if isinstance(payload.get("data"), dict) else {}
+    tenant_id = str(
+        payload.get("tenant_id")
+        or payload.get("external_reference")
+        or data_obj.get("external_reference")
+        or ""
+    )
+    event_id = str(payload.get("id") or data_obj.get("id") or uuid.uuid4().hex)
+    amount_cents = int(payload.get("amount_cents") or settings.PRO_PLAN_PRICE_CENTS)
+
+    return _apply_pro_upgrade(
+        session,
+        event_id=event_id,
+        provider="MERCADOPAGO",
+        tenant_id=tenant_id,
+        amount_cents=amount_cents,
+        external_ref=event_id,
         raw_payload=raw_body.decode("utf-8", errors="replace"),
     )
 

@@ -28,6 +28,9 @@ export interface PaywallDetail {
   plan_tier?: string;
   upgrade_price_cents?: number;
   pix_copy_paste?: string;
+  provider?: string;
+  mercadopago_preference_id?: string;
+  checkout_url?: string;
 }
 
 export class PaywallError extends Error {
@@ -76,6 +79,11 @@ export interface BillingCheckoutResponse {
   txid: string;
   pix_copy_paste: string;
   stripe_session_id: string;
+  provider?: string;
+  mercadopago_preference_id?: string;
+  checkout_url?: string;
+  pix_key?: string;
+  pix_expiration_minutes?: number;
 }
 
 export interface Insurer {
@@ -365,6 +373,41 @@ export async function registerAccount(payload: {
   return res;
 }
 
+export async function demoQuickLogin(
+  resetToFree = true
+): Promise<AuthTokenResponse> {
+  const res = await requestJson<AuthTokenResponse>("/api/auth/demo-login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ reset_to_free: resetToFree }),
+  });
+  setStoredToken(res.access_token);
+  return res;
+}
+
+export async function runDemoSeed(): Promise<{
+  seeded: boolean;
+  insurers_count: number;
+  tuss_rules_count: number;
+  glosas_open_count: number;
+  total_open_glosa_cents: number;
+}> {
+  return requestJson("/api/demo/seed", { method: "POST" });
+}
+
+export async function fetchSampleFileAsFile(filename: string): Promise<File> {
+  const res = await fetch(
+    `${API_BASE}/api/tiss/samples/${encodeURIComponent(filename)}`,
+    { headers: buildHeaders(), cache: "no-store" }
+  );
+  if (!res.ok) {
+    throw new Error(`Não foi possível carregar o arquivo modelo ${filename}.`);
+  }
+  const blob = await res.blob();
+  const mime = filename.endsWith(".csv") ? "text/csv" : "application/xml";
+  return new File([blob], filename, { type: mime });
+}
+
 export async function createBillingCheckout(): Promise<BillingCheckoutResponse> {
   return requestJson<BillingCheckoutResponse>("/api/billing/checkout", {
     method: "POST",
@@ -372,7 +415,7 @@ export async function createBillingCheckout(): Promise<BillingCheckoutResponse> 
 }
 
 export async function demoConfirmPayment(
-  provider: "PIX" | "STRIPE"
+  provider: "PIX" | "MERCADOPAGO" | "STRIPE"
 ): Promise<{ status: string; plan_tier: string; subscription_status: string }> {
   return requestJson("/api/billing/demo-confirm-payment", {
     method: "POST",

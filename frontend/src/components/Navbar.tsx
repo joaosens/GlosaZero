@@ -139,24 +139,26 @@ export function Navbar() {
           {authMe && (
             <span
               className={`inline-flex items-center gap-1 rounded-sm border px-2 py-1 font-mono text-[11px] font-semibold ${
-                isPro
+                authMe.is_authenticated && isPro
                   ? "border-emerald-300/80 bg-emerald-50/75 text-emerald-800"
                   : "border-amber-300/80 bg-amber-50/75 text-amber-800"
               }`}
               title={`Tenant: ${authMe.tenant.name}`}
             >
               <Crown className="h-3 w-3" />
-              {authMe.tenant.name.slice(0, 18)} • {planTier}
+              {authMe.is_authenticated
+                ? `${authMe.tenant.name.slice(0, 18)} • ${planTier}`
+                : "Modo Simulação"}
             </span>
           )}
 
-          {authMe && !isPro && (
+          {(!authMe?.is_authenticated || !isPro) && (
             <button
               type="button"
               onClick={() => openPaywallModal()}
-              className="inline-flex items-center gap-1 rounded-md border border-amber-400/70 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+              className="inline-flex items-center gap-1 rounded-md border border-amber-400/70 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
             >
-              Upgrade PRO
+              Assinar PRO • R$ 497/mês
             </button>
           )}
 

@@ -10,6 +10,7 @@ import {
   Loader2,
   Lock,
   ShieldAlert,
+  Sparkles,
   UserPlus,
 } from "lucide-react";
 import { AuthLayout } from "@/components/AuthLayout";
@@ -19,7 +20,7 @@ import { formatCentsToBRL } from "@/lib/money";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { refreshAuth } = useAuthPaywall();
+  const { refreshAuth, loginDemoFree } = useAuthPaywall();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -140,8 +141,32 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="rounded-md border border-steel/30 bg-obsidian/70 p-3 text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="space-y-2.5 rounded-md border border-steel/30 bg-obsidian/70 p-3 text-xs">
+          <button
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              setErrorMsg(null);
+              try {
+                await loginDemoFree();
+                router.push("/");
+              } catch (err) {
+                setErrorMsg(
+                  err instanceof Error
+                    ? err.message
+                    : "Erro ao entrar na conta demo."
+                );
+              } finally {
+                setBusy(false);
+              }
+            }}
+            className="flex w-full items-center justify-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-950/35 px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-300 transition hover:bg-emerald-950/60 disabled:opacity-60"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            Testar com Conta Demo Gratuita em 1 Clique
+          </button>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-silver/85">
               Ainda não blindou os lotes da sua clínica?
             </span>

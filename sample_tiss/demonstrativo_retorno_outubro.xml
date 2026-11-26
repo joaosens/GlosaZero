@@ -4,7 +4,7 @@
     <ans:identificacaoTransacao>
       <ans:tipoTransacao>DEMONSTRATIVO_ANALISE_CONTA</ans:tipoTransacao>
       <ans:sequencialTransacao>102</ans:sequencialTransacao>
-      <ans:dataRegistroTransacao>2026-10-23</ans:dataRegistroTransacao>
+      <ans:dataRegistroTransacao>2026-10-28</ans:dataRegistroTransacao>
       <ans:horaRegistroTransacao>14:30:00</ans:horaRegistroTransacao>
     </ans:identificacaoTransacao>
     <ans:origem>
@@ -23,7 +23,7 @@
         <ans:cabecalhoDemonstrativo>
           <ans:registroANS>326305</ans:registroANS>
           <ans:numeroDemonstrativo>PROT-326305-202610</ans:numeroDemonstrativo>
-          <ans:dataEmissao>2026-10-23</ans:dataEmissao>
+          <ans:dataEmissao>2026-10-28</ans:dataEmissao>
         </ans:cabecalhoDemonstrativo>
         <ans:dadosConta>
           <ans:dadosProtocolo>
@@ -35,7 +35,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1001</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-13</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-18</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40901106</ans:codigoProcedimento>
@@ -52,7 +52,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1002</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-12</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-17</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>41101014</ans:codigoProcedimento>
@@ -69,7 +69,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1003</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-11</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-16</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>50000470</ans:codigoProcedimento>
@@ -86,7 +86,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1004</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-10</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-15</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40805018</ans:codigoProcedimento>
@@ -103,7 +103,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1005</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-14</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-19</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40901122</ans:codigoProcedimento>
@@ -120,7 +120,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1006</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-13</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-18</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>41001010</ans:codigoProcedimento>
@@ -137,7 +137,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1007</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-12</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-17</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40201082</ans:codigoProcedimento>
@@ -154,7 +154,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1008</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-11</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-16</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40101010</ans:codigoProcedimento>
@@ -171,7 +171,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1009</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-10</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-15</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>20104090</ans:codigoProcedimento>
@@ -188,7 +188,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1010</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-14</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-19</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>30101239</ans:codigoProcedimento>
@@ -205,7 +205,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1011</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-13</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-18</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40304361</ans:codigoProcedimento>
@@ -222,7 +222,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1012</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-12</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-17</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40301630</ans:codigoProcedimento>
@@ -239,7 +239,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1013</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-11</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-16</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>50000470</ans:codigoProcedimento>
@@ -256,7 +256,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1014</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-12</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-17</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>41101014</ans:codigoProcedimento>
@@ -279,7 +279,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1015</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-11</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-16</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40901122</ans:codigoProcedimento>
@@ -302,7 +302,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1016</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-14</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-19</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40201120</ans:codigoProcedimento>
@@ -325,7 +325,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1017</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-13</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-18</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>41001010</ans:codigoProcedimento>
@@ -348,7 +348,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1018</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-12</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-17</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>50000470</ans:codigoProcedimento>
@@ -371,7 +371,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1019</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-11</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-16</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40201082</ans:codigoProcedimento>
@@ -394,7 +394,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1020</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-14</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-19</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>40901106</ans:codigoProcedimento>
@@ -411,7 +411,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1021</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-13</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-18</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>41101014</ans:codigoProcedimento>
@@ -428,7 +428,7 @@
                 <ans:numeroGuiaOperadora>OP-326305-1022</ans:numeroGuiaOperadora>
                 <ans:detalhesGuia>
                   <ans:sequencialItem>1</ans:sequencialItem>
-                  <ans:dataRealizacao>2026-10-12</ans:dataRealizacao>
+                  <ans:dataRealizacao>2026-10-17</ans:dataRealizacao>
                   <ans:procedimento>
                     <ans:codigoTabela>22</ans:codigoTabela>
                     <ans:codigoProcedimento>20104090</ans:codigoProcedimento>
@@ -447,6 +447,6 @@
     </ans:demonstrativosRetorno>
   </ans:operadoraParaPrestador>
   <ans:epilogo>
-    <ans:hash>9a99a27e7b68c163516516a25cce3375</ans:hash>
+    <ans:hash>729bd6f527980097de3cf40412ae5b2b</ans:hash>
   </ans:epilogo>
 </ans:mensagemTISS>

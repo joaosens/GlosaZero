@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import logoFavicon from "@/assets/Logo.webp";
 import "./globals.css";
 import { AuthPaywallProvider } from "@/components/AuthPaywallContext";
 import { DashboardLayout } from "@/components/DashboardLayout";
@@ -70,6 +71,11 @@ export const metadata: Metadata = {
     description:
       "Motor determinístico de auditoria TISS para clínicas, laboratórios e faturamento hospitalar. Simule um lote agora.",
     images: ["/og-image.svg"],
+  },
+  icons: {
+    icon: logoFavicon.src,
+    shortcut: logoFavicon.src,
+    apple: logoFavicon.src,
   },
 };
 

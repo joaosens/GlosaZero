@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import io
 import sys
 from pathlib import Path
@@ -30,12 +31,51 @@ REQUIRED_FIXTURE_FILES = (
 def ensure_sample_fixtures_exist(sample_dir: Path = SAMPLE_TISS_DIR) -> None:
     sample_dir.mkdir(parents=True, exist_ok=True)
     missing = any(not (sample_dir / fname).exists() for fname in REQUIRED_FIXTURE_FILES)
-    if missing:
+    stale = False
+    if not missing:
+        expected_oct_statement = (dt.date.today() - dt.timedelta(days=26)).isoformat()
+        oct_ret_text = (sample_dir / "demonstrativo_retorno_outubro.xml").read_text(
+            encoding="iso-8859-1", errors="ignore"
+        )
+        if expected_oct_statement not in oct_ret_text:
+            stale = True
+
+    if missing or stale:
         if str(REPO_ROOT) not in sys.path:
             sys.path.insert(0, str(REPO_ROOT))
         from scripts.generate_tiss_fixtures import generate_all_fixtures
 
         generate_all_fixtures(output_dir=sample_dir)
+
+
+def _refresh_tenant_glosa_dates(session: Session, tenant_id: str) -> None:
+    today = dt.date.today()
+    oct_stmt = today - dt.timedelta(days=26)
+    oct_deadline = oct_stmt + dt.timedelta(days=30)
+    nov_stmt = today - dt.timedelta(days=12)
+    nov_deadline = nov_stmt + dt.timedelta(days=45)
+
+    glosas = list(
+        session.exec(
+            select(GlosaItem).where(GlosaItem.tenant_id == tenant_id)
+        ).all()
+    )
+    changed = False
+    for g in glosas:
+        if g.return_protocol == "PROT-326305-202610":
+            if g.statement_date != oct_stmt or g.deadline_date != oct_deadline:
+                g.statement_date = oct_stmt
+                g.deadline_date = oct_deadline
+                session.add(g)
+                changed = True
+        elif g.return_protocol == "PROT-359017-202611":
+            if g.statement_date != nov_stmt or g.deadline_date != nov_deadline:
+                g.statement_date = nov_stmt
+                g.deadline_date = nov_deadline
+                session.add(g)
+                changed = True
+    if changed:
+        session.commit()
 
 
 def import_tuss_csv_bytes(
@@ -124,6 +164,7 @@ def seed_demo_data(
     force: bool = False,
     tenant_id: str = "default",
 ) -> dict[str, int | bool]:
+    ensure_sample_fixtures_exist(SAMPLE_TISS_DIR)
     if tenant_id == "default":
         ensure_default_tenant(session)
 
@@ -131,6 +172,7 @@ def seed_demo_data(
         select(HealthInsurer).where(HealthInsurer.tenant_id == tenant_id)
     ).first()
     if existing_insurer is not None and not force:
+        _refresh_tenant_glosa_dates(session, tenant_id)
         insurers = list(
             session.exec(
                 select(HealthInsurer).where(HealthInsurer.tenant_id == tenant_id)
@@ -211,6 +253,8 @@ def seed_demo_data(
         reconcile_return_demonstrativo(
             session, parse_return_xml(retorno_bytes), tenant_id=tenant_id
         )
+
+    _refresh_tenant_glosa_dates(session, tenant_id)
 
     insurers = list(
         session.exec(

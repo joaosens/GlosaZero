@@ -124,6 +124,13 @@ def ensure_default_tenant(session: Session) -> Tenant:
     return tenant
 
 
+def build_mercadopago_checkout(tenant_id: str, amount_cents: int) -> tuple[str, str]:
+    clean_tenant = "".join(ch for ch in tenant_id.upper() if ch.isalnum())[:12] or "DEFAULT"
+    pref_id = f"MP-GZ-{clean_tenant}-{amount_cents}"
+    checkout_url = f"https://www.mercadopago.com.br/checkout/v1/redirect?pref_id={pref_id}"
+    return pref_id, checkout_url
+
+
 def build_pix_emv(tenant_id: str, amount_cents: int, product_name: str = "GLOSAZERO PRO") -> str:
     settings = get_settings()
     reais = f"{amount_cents // 100}.{amount_cents % 100:02d}"
@@ -225,18 +232,23 @@ def get_tenant_context(
 def require_pro_plan(ctx: TenantContext = Depends(get_tenant_context)) -> TenantContext:
     settings = get_settings()
     if ctx.plan_tier != "PRO":
+        pref_id, checkout_url = build_mercadopago_checkout(
+            ctx.tenant_id, settings.PRO_PLAN_PRICE_CENTS
+        )
         raise HTTPException(
             status_code=402,
             detail={
                 "code": "PAYWALL_FREE_TIER_LIMIT",
                 "message": (
                     "Exportação completa de lote XML TISS (loteRecursoGlosa) e Dossiê PDF/Minuta ANS "
-                    "disponível no plano PRO. Conclua o upgrade via Pix ou Stripe."
+                    "disponível no plano PRO. Conclua o upgrade via Mercado Pago (Pix Transparente ou Checkout Pro)."
                 ),
                 "tenant_id": ctx.tenant_id,
                 "plan_tier": ctx.plan_tier,
                 "upgrade_price_cents": settings.PRO_PLAN_PRICE_CENTS,
                 "pix_copy_paste": build_pix_emv(ctx.tenant_id, settings.PRO_PLAN_PRICE_CENTS),
+                "mercadopago_preference_id": pref_id,
+                "checkout_url": checkout_url,
             },
         )
     return ctx

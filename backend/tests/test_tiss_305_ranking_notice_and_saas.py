@@ -271,6 +271,20 @@ def test_saas_multitenant_demo_login_paywall_402_and_webhooks(client: TestClient
     assert blocked_xml.status_code == 402
     assert blocked_pdf.status_code == 402
     assert blocked_xml.json()["detail"]["code"] == "PAYWALL_FREE_TIER_LIMIT"
+    assert blocked_xml.json()["detail"]["checkout_url"].startswith(
+        "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id="
+    )
+
+    # 2b. Checkout endpoint returns Mercado Pago Checkout Pro + Pix Transparente
+    checkout_resp = client.post("/api/billing/checkout", headers=demo_headers)
+    assert checkout_resp.status_code == 200
+    checkout_data = checkout_resp.json()
+    assert checkout_data["provider"] == "MERCADOPAGO"
+    assert checkout_data["mercadopago_preference_id"].startswith("MP-GZ-")
+    assert checkout_data["checkout_url"].startswith(
+        "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id="
+    )
+    assert checkout_data["pix_copy_paste"].startswith("000201")
 
     # 3. Register second isolated tenant
     reg_resp = client.post(
@@ -355,3 +369,35 @@ def test_saas_multitenant_demo_login_paywall_402_and_webhooks(client: TestClient
         client.get(f"/api/appeals/{demo_appeal_id}/xml", headers=beta_headers).status_code
         == 404
     )
+
+    # 5. Mercado Pago webhook also upgrades a FREE tenant cleanly
+    gamma_resp = client.post(
+        "/api/auth/register",
+        json={
+            "email": "faturamento@clinicagamma.com.br",
+            "password": "StrongPassword123",
+            "full_name": "Carlos Faturista",
+            "company_name": "Clinica Gamma",
+        },
+    )
+    assert gamma_resp.status_code == 201
+    gamma_tenant_id = gamma_resp.json()["tenant"]["id"]
+    mp_body = json.dumps(
+        {
+            "id": "mp_evt_gz_03",
+            "status": "approved",
+            "external_reference": gamma_tenant_id,
+            "amount_cents": 49700,
+        }
+    ).encode("utf-8")
+    mp_resp = client.post(
+        "/api/billing/webhooks/mercadopago",
+        content=mp_body,
+        headers={
+            "Content-Type": "application/json",
+            "X-Webhook-Signature": _sign_hmac(mp_body),
+        },
+    )
+    assert mp_resp.status_code == 200
+    assert mp_resp.json()["plan_tier"] == "PRO"
+    assert mp_resp.json()["provider"] == "MERCADOPAGO"
